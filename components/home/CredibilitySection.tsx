@@ -18,10 +18,12 @@ function AnimatedStatNumeral({
   value,
   suffix,
   active,
+  delayMs = 0,
 }: {
   value: number;
   suffix: string;
   active: boolean;
+  delayMs?: number;
 }) {
   const reducedMotion = useReducedMotionPref();
   const [display, setDisplay] = useState(0);
@@ -29,19 +31,25 @@ function AnimatedStatNumeral({
   useEffect(() => {
     if (reducedMotion || !active) return;
 
-    const start = performance.now();
-    const duration = 1100;
     let raf = 0;
+    const delayTimer = window.setTimeout(() => {
+      const start = performance.now();
+      const duration = 1350;
 
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setDisplay(Math.round(eased * value));
-      if (t < 1) raf = requestAnimationFrame(tick);
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 4);
+        setDisplay(Math.round(eased * value));
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, delayMs);
+
+    return () => {
+      window.clearTimeout(delayTimer);
+      cancelAnimationFrame(raf);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [active, reducedMotion, value]);
+  }, [active, delayMs, reducedMotion, value]);
 
   const shown = reducedMotion ? value : display;
 
@@ -59,7 +67,6 @@ export function CredibilitySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
   const [statsVisible, setStatsVisible] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const reducedMotion = useReducedMotionPref();
@@ -88,22 +95,6 @@ export function CredibilitySection() {
   }, [reducedMotion]);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setInView(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.12 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
     const el = statsRef.current;
     if (!el) return;
     const obs = new IntersectionObserver(
@@ -113,7 +104,7 @@ export function CredibilitySection() {
           obs.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -162,58 +153,61 @@ export function CredibilitySection() {
                 href={config.sapPartnerProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-sky-300/90 transition-colors hover:text-sky-200"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300/90 backdrop-blur-md transition-all duration-300 hover:border-sky-300/30 hover:bg-sky-400/[0.08] hover:text-sky-200"
               >
-                Verify SAP Partner Profile ↗
+                <span>Verify SAP Partner Profile</span>
+                <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
               </a>
             </div>
           </div>
         </div>
 
         {/* Continuous Apple-style Edge-Faded Client Logo Marquee */}
-        <div className="mt-12 py-4 lg:mt-10">
-          <ScrollLineDraw className="mb-5" />
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-10 py-3 lg:mt-9">
+          <ScrollLineDraw className="mb-4" />
+          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
             <MonoLabel>TRUSTED BY ENTERPRISE LEADERS</MonoLabel>
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D97B8]">
               9 FEATURED CLIENTS · 50+ GLOBAL DEPLOYMENTS
             </span>
           </div>
 
-          <div className="marquee-mask overflow-hidden py-2">
-            <div className="animate-marquee flex w-max items-center gap-4">
+          <div className="marquee-mask group/marquee overflow-hidden py-2">
+            <div className="animate-marquee flex w-max items-center gap-3.5 group-hover/marquee:[animation-play-state:paused]">
               {[...clients, ...clients].map((c, idx) => {
                 const isWideWordmark = c.logo.includes("brangchain");
                 return (
                   <div
                     key={`${c.client}-${idx}`}
-                    className="titanium-surface-interactive flex h-16 shrink-0 items-center gap-3.5 rounded-2xl px-3.5 py-2 hover:-translate-y-0.5"
+                    className="titanium-surface-interactive flex h-14 shrink-0 items-center gap-3 rounded-2xl px-3 py-2 hover:-translate-y-0.5"
                     title={`${c.client} — ${c.solutionArea}`}
                   >
                     <div
                       className={
                         isWideWordmark
-                          ? "flex h-11 shrink-0 items-center justify-center rounded-xl border border-white/40 bg-white px-3 py-1.5 shadow-sm"
-                          : "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/40 bg-white shadow-sm"
+                          ? "flex h-9 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/[0.92] px-2.5 py-1 shadow-[inset_0_1px_0_#ffffff]"
+                          : "flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30 bg-white/[0.92] shadow-[inset_0_1px_0_#ffffff]"
                       }
                     >
                       <Image
                         src={c.logo}
                         alt={c.client}
-                        width={isWideWordmark ? 120 : 48}
-                        height={isWideWordmark ? 28 : 48}
+                        width={isWideWordmark ? 108 : 36}
+                        height={isWideWordmark ? 24 : 36}
                         className={
                           isWideWordmark
-                            ? "h-6 w-auto object-contain"
-                            : "h-full w-full scale-[1.08] object-contain"
+                            ? "h-5 w-auto object-contain"
+                            : "h-full w-full scale-[1.06] object-contain"
                         }
                       />
                     </div>
                     <div className="pr-1.5">
-                      <p className="whitespace-nowrap text-sm font-medium leading-tight text-white">
+                      <p className="whitespace-nowrap text-[13px] font-medium leading-tight tracking-[-0.01em] text-white/95">
                         {c.client}
                       </p>
-                      <p className="mt-0.5 whitespace-nowrap font-mono text-[9.5px] uppercase tracking-[0.14em] text-sky-300/85">
+                      <p className="mt-0.5 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.14em] text-sky-300/80">
                         {c.solutionArea}
                       </p>
                     </div>
@@ -222,19 +216,19 @@ export function CredibilitySection() {
               })}
             </div>
           </div>
-          <ScrollLineDraw className="mt-5" />
+          <ScrollLineDraw className="mt-4" />
         </div>
 
         {/* Verified Stats — Apple Keynote Bento Grid (all 4 crisp, legible, non-blocking) */}
-        <div ref={statsRef} className="mt-10 lg:mt-8">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <div ref={statsRef} className="mt-9 lg:mt-8">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <MonoLabel>PROOF OF VALUE METRICS</MonoLabel>
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D97B8]">
               VERIFIED LIVE SITE TELEMETRY
             </span>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {config.verifiedStats.map((stat, idx) => {
               const isHighlighted = hoveredIdx === idx;
               const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
@@ -243,35 +237,52 @@ export function CredibilitySection() {
                   key={stat.label}
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
-                  className={`transition-all duration-400 ${
-                    isDimmed ? "opacity-60" : "opacity-100"
+                  className={`relative transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+                    isHighlighted
+                      ? "z-20 scale-[1.045] -translate-y-1.5"
+                      : isDimmed
+                        ? "z-0 scale-[0.975] opacity-55"
+                        : "z-10 opacity-100"
                   }`}
                 >
                   <SpotlightCard
-                    className={`flex h-full flex-col justify-between p-6 sm:p-7 transition-all duration-300 ${
-                      isHighlighted ? "border-sky-300/45 -translate-y-1" : ""
+                    className={`relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-6 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isHighlighted
+                        ? "border-sky-300/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_28px_56px_-18px_rgba(0,0,0,0.9),0_0_42px_-12px_rgba(56,189,248,0.34)]"
+                        : ""
                     }`}
                   >
-                    <div>
-                      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#7C96B6]">
-                        <span>0{idx + 1}</span>
-                        <span className="text-sky-300/80">VERIFIED</span>
+                    {/* Subtle Apple/Linear top radial glow on hover */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_0%,rgba(56,189,248,0.14),transparent_70%)] transition-opacity duration-350 ${
+                        isHighlighted ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                    <div className="relative z-10">
+                      <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#7C96B6]">
+                        <span className="tabular-nums">0{idx + 1}</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[8.5px] text-sky-200/90">
+                          <span className="h-1 w-1 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+                          VERIFIED
+                        </span>
                       </div>
 
                       <div className="mt-5">
-                        <span className="headline-gradient-soft text-[clamp(2.8rem,4.2vw,3.9rem)] font-light tracking-[-0.035em]">
+                        <span className="headline-gradient-soft text-[clamp(2.7rem,4vw,3.75rem)] font-light leading-none tracking-[-0.04em]">
                           <AnimatedStatNumeral
                             value={stat.value}
                             suffix={stat.suffix}
-                            active={statsVisible || inView}
+                            active={statsVisible}
+                            delayMs={idx * 90}
                           />
                         </span>
                       </div>
 
-                      <p className="mt-3 text-base font-medium text-white">
+                      <p className="mt-3.5 text-[15px] font-medium tracking-[-0.01em] text-white">
                         {stat.label}
                       </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#9BB2CD]">
+                      <p className="mt-1.5 text-[12.5px] leading-[1.55] text-[#95AECB]">
                         {stat.detail}
                       </p>
                     </div>
@@ -279,7 +290,7 @@ export function CredibilitySection() {
                     {/* Luminous Apple hardware-style progress hairline */}
                     <div className="mt-6 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.08]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-teal-300 transition-all duration-1000 ease-out"
+                        className="h-full rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-300 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
                         style={{
                           width: statsVisible || reducedMotion ? `${stat.progress}%` : "0%",
                           boxShadow: isHighlighted

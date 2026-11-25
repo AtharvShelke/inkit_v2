@@ -214,9 +214,9 @@ export function ServicesPreviewSection() {
         <div
           ref={stickyRef}
           data-sticky-stage
-          className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:sticky lg:top-[76px] lg:flex lg:min-h-[calc(100svh-84px)] lg:flex-col lg:justify-center lg:px-12 lg:py-5"
+          className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:sticky lg:top-[76px] lg:flex lg:min-h-[calc(100svh-80px)] lg:flex-col lg:justify-center lg:px-12 lg:py-3"
         >
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-3">
               <MonoLabel>SERVICES & CAPABILITIES</MonoLabel>
@@ -229,7 +229,7 @@ export function ServicesPreviewSection() {
               mode="scrub"
               highlightWords={["Enterprise", "Delivery."]}
               text="Full-Lifecycle Enterprise Delivery."
-              className="mt-3 text-[clamp(1.85rem,3.4vw,3rem)] font-light leading-[1.06] tracking-[-0.028em] text-white"
+              className="mt-1.5 text-[clamp(1.65rem,2.9vw,2.55rem)] font-light leading-[1.06] tracking-[-0.028em] text-white"
             />
           </div>
           <MagneticButton variant="outlined" href="/services" cursorLabel="ALL">
@@ -238,11 +238,11 @@ export function ServicesPreviewSection() {
           </MagneticButton>
         </div>
 
-        <ScrollLineDraw className="mt-6" />
+        <ScrollLineDraw className="mt-3.5" />
 
         {/* Desktop Fixed-Height Split Master-Detail Slide */}
-        <div className="mt-6 hidden gap-6 lg:grid lg:grid-cols-12 lg:items-stretch">
-          <div className="flex flex-col justify-between gap-2.5 lg:col-span-5">
+        <div className="mt-4 hidden gap-5 lg:grid lg:grid-cols-12 lg:items-stretch">
+          <div className="flex flex-col justify-between gap-2 lg:col-span-5">
             {CAPABILITY_PILLARS.map((item, idx) => {
               const isSelected = activeItem.id === item.id;
               return (
@@ -250,27 +250,27 @@ export function ServicesPreviewSection() {
                   key={item.id}
                   type="button"
                   onClick={() => selectPillarDesktop(idx)}
-                  className={`relative flex items-start gap-4 rounded-xl border px-5 py-4 text-left transition-all duration-300 ${
+                  className={`relative flex items-start gap-3.5 rounded-2xl border px-4 py-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
                     isSelected
-                      ? "titanium-surface border-sky-300/50 opacity-100"
-                      : "border-white/[0.06] bg-[#060C18]/35 opacity-65 hover:border-white/20 hover:opacity-95"
+                      ? "border-sky-300/40 bg-gradient-to-b from-white/[0.08] to-white/[0.03] opacity-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_14px_30px_-14px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                      : "border-white/[0.06] bg-white/[0.02] opacity-65 hover:border-white/18 hover:bg-white/[0.045] hover:opacity-95"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="service-focus-beam"
-                      transition={{ type: "spring", stiffness: 340, damping: 32 }}
-                      className="absolute left-0 top-3 bottom-3 w-[2.5px] rounded-full bg-gradient-to-b from-sky-400 to-teal-300 shadow-[0_0_12px_rgba(56,189,248,0.65)]"
+                      transition={MOTION_TOKENS.ease.appleSpring}
+                      className="absolute left-0 top-2.5 bottom-2.5 w-[2.5px] rounded-full bg-gradient-to-b from-sky-400 to-teal-300 shadow-[0_0_12px_rgba(56,189,248,0.65)]"
                     />
                   )}
-                  <span className="mt-0.5 font-mono text-xs tracking-[0.2em] text-sky-400">
+                  <span className="mt-0.5 font-mono text-[11px] tabular-nums tracking-[0.18em] text-sky-400">
                     {item.index}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-light tracking-[-0.015em] text-white">
+                    <h3 className="text-[15.5px] font-medium tracking-[-0.015em] text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 line-clamp-1 text-xs text-[#9BB2CD]">
+                    <p className="mt-0.5 line-clamp-1 text-[11.5px] text-[#9BB2CD]">
                       {item.headline}
                     </p>
                   </div>
@@ -279,46 +279,50 @@ export function ServicesPreviewSection() {
             })}
           </div>
 
-          <SpotlightCard className="flex flex-col justify-between p-7 lg:col-span-7">
+          <SpotlightCard className="relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6 lg:col-span-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_85%_0%,rgba(56,189,248,0.11),transparent_70%)]"
+            />
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeItem.id}
-                initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.22, ease: MOTION_TOKENS.ease.outExpo }}
-                className="flex h-full flex-col justify-between"
+                initial={reducedMotion ? false : { opacity: 0, y: 8, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={reducedMotion ? undefined : { opacity: 0, y: -6, filter: "blur(4px)" }}
+                transition={{ duration: 0.22, ease: MOTION_TOKENS.ease.smooth }}
+                className="relative z-10 flex h-full flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                    <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-sky-300">
+                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                    <span className="font-mono text-[10px] tabular-nums uppercase tracking-[0.2em] text-sky-300">
                       PILLAR {activeItem.index} · {activeItem.title.toUpperCase()}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#839DBB]">
+                    <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[9.5px] tabular-nums uppercase tracking-[0.16em] text-[#8FA8C6]">
                       {activeItem.products.length} PLATFORMS
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-2xl font-light leading-snug tracking-tight text-white">
+                  <h3 className="mt-3.5 text-xl font-light leading-snug tracking-[-0.02em] text-white sm:text-[22px]">
                     {activeItem.headline}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#C6D7EA]">
+                  <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[#C6D7EA]">
                     {activeItem.description}
                   </p>
 
-                  <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
-                      <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#839DBB]">
+                      <p className="mb-2 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#839DBB]">
                         Key Benefits
                       </p>
-                      <ul className="space-y-2">
+                      <ul className="space-y-1.5">
                         {activeItem.benefits.map((b) => (
                           <li
                             key={b}
-                            className="flex items-start gap-2.5 text-xs leading-relaxed text-[#E2EEF9] sm:text-sm"
+                            className="flex items-start gap-2 text-xs leading-relaxed text-[#E2EEF9] sm:text-[13px]"
                           >
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.6)]" />
                             <span>{b}</span>
                           </li>
                         ))}
@@ -326,15 +330,15 @@ export function ServicesPreviewSection() {
                     </div>
 
                     <div>
-                      <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#839DBB]">
+                      <p className="mb-2 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#839DBB]">
                         Included Platforms
                       </p>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5">
                         {activeItem.products.map((prod) => (
                           <Link
                             key={prod.slug}
                             href={`/services/${prod.slug}`}
-                            className="rounded-full border border-white/14 bg-white/[0.04] px-3 py-1.5 text-xs text-[#DAE7F5] transition hover:border-sky-300/60 hover:bg-sky-400/12 hover:text-white"
+                            className="rounded-full border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 text-[11.5px] text-[#DAE7F5] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/50 hover:bg-sky-400/12 hover:text-white"
                           >
                             {prod.label}
                           </Link>
@@ -344,7 +348,7 @@ export function ServicesPreviewSection() {
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-3.5">
                   <MagneticButton
                     variant="primary"
                     cursorLabel="TALK"
@@ -357,10 +361,10 @@ export function ServicesPreviewSection() {
                   {activeItem.caseStudy && (
                     <Link
                       href={`/case-study/${activeItem.caseStudy.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs text-sky-300 hover:underline"
+                      className="group inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[11.5px] text-sky-300 transition-all duration-200 hover:border-sky-300/35 hover:bg-sky-400/10 hover:text-sky-200"
                     >
-                      {activeItem.caseStudy.title}
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <span>{activeItem.caseStudy.title}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                   )}
                 </div>

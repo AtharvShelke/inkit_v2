@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { KineticText, ParallaxWatermark } from "@/components/ui/KineticText";
@@ -148,154 +149,244 @@ export function MethodologySection() {
   };
 
   const progressPct = ((activeStep + 1) / PROPOSED_STAGES.length) * 100;
+  const toolingItems = current.tooling.split(" · ").filter(Boolean);
 
   return (
-    <section id="methodology" data-chapter="7" className="relative overflow-x-clip py-16 lg:py-0">
+    <section id="methodology" data-chapter="7" className="relative overflow-x-clip py-14 lg:py-0">
       <ParallaxWatermark
         text="PROCESS"
         speed={-0.15}
-        className="pointer-events-none absolute -left-8 top-12 text-[clamp(4.5rem,11vw,10rem)] opacity-75"
+        className="pointer-events-none absolute -left-8 top-10 text-[clamp(4.5rem,10vw,9.5rem)] opacity-60"
       />
 
       <div
         ref={runwayRef}
         data-sticky-runway
         data-step-count={PROPOSED_STAGES.length}
-        className="relative lg:min-h-[300vh]"
+        className="relative lg:min-h-[290vh]"
       >
         <div
           ref={stickyRef}
           data-sticky-stage
-          className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:sticky lg:top-[76px] lg:flex lg:min-h-[calc(100svh-84px)] lg:flex-col lg:justify-center lg:px-12 lg:py-5"
+          className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:sticky lg:top-[76px] lg:flex lg:h-[calc(100svh-76px)] lg:max-h-[860px] lg:flex-col lg:justify-between lg:px-12 lg:py-5 xl:py-6"
         >
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <MonoLabel>HOW WE WORK</MonoLabel>
-              <span className="rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-amber-200">
-                Proposed Methodology
-              </span>
+          {/* Top Editorial Header */}
+          <div className="shrink-0">
+            <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+              <div className="max-w-3xl">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <MonoLabel>HOW WE WORK</MonoLabel>
+                  <span className="rounded-md border border-amber-400/30 bg-amber-400/[0.08] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-amber-200">
+                    Proposed Methodology
+                  </span>
+                  <span className="inline-flex items-center rounded-md border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-sky-300 tabular-nums">
+                    {String(activeStep + 1).padStart(2, "0")} / {String(PROPOSED_STAGES.length).padStart(2, "0")}
+                  </span>
+                </div>
+                <KineticText
+                  as="h2"
+                  mode="scrub"
+                  highlightWords={["Discovery", "Scale."]}
+                  text="Architectural Precision From Discovery to Continuous Scale."
+                  className="mt-2 text-[clamp(1.6rem,2.7vw,2.45rem)] font-light leading-[1.08] tracking-[-0.03em] text-white"
+                />
+              </div>
+
+              <div className="flex items-end justify-between gap-4 lg:justify-end">
+                <p className="max-w-xs text-[12px] leading-relaxed text-[#9BB2CD] sm:text-[12.5px]">
+                  7-stage delivery sequence structured around SAP Activate, Clean Core, and global onshore/offshore execution.
+                </p>
+                <div className="hidden items-center rounded-full border border-white/[0.12] bg-[#060B15]/80 p-0.5 backdrop-blur-md lg:inline-flex">
+                  <button
+                    type="button"
+                    onClick={() => selectStep(Math.max(0, activeStep - 1), true)}
+                    disabled={activeStep === 0}
+                    aria-label="Previous methodology stage"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/85 transition hover:bg-white/[0.08] hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="h-3.5 w-px bg-white/[0.1]" aria-hidden="true" />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      selectStep(Math.min(PROPOSED_STAGES.length - 1, activeStep + 1), true)
+                    }
+                    disabled={activeStep >= PROPOSED_STAGES.length - 1}
+                    aria-label="Next methodology stage"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/85 transition hover:bg-white/[0.08] hover:text-white disabled:pointer-events-none disabled:opacity-30"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
             </div>
-            <KineticText
-              as="h2"
-              mode="scrub"
-              highlightWords={["Discovery", "Scale."]}
-              text="Architectural Precision From Discovery to Continuous Scale."
-              className="mt-4 text-[clamp(2rem,4vw,3.4rem)] font-light leading-[1.07] tracking-[-0.028em] text-white"
-            />
           </div>
-          <p className="max-w-sm text-xs leading-relaxed text-[#9BB2CD]">
-            Proposed 7-stage delivery sequence structured around SAP Activate, Clean Core, and INK IT’s global onshore/offshore model.
-          </p>
-        </div>
 
-        {/* Continuous horizontal beam across 7 stages */}
-        <div className="mt-12 h-[2px] w-full overflow-hidden rounded-full bg-white/10">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-teal-300 transition-all duration-500 ease-out"
-            style={{
-              width: `${progressPct}%`,
-              boxShadow: "0 0 14px rgba(56,189,248,0.65)",
-            }}
-          />
-        </div>
-
-        {/* Connected Geometric Stage Structure */}
-        <div className="relative mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-7">
-          {PROPOSED_STAGES.map((stage, idx) => {
-            const lit = idx <= activeStep;
-            const active = idx === activeStep;
-            return (
-              <button
-                key={stage.step}
-                type="button"
-                onClick={() => selectStep(idx, true)}
-                onMouseEnter={() => selectStep(idx, false)}
-                onMouseLeave={() => {
-                  manualOverrideRef.current = false;
+          {/* Center Pipeline + Inspector Stage */}
+          <div className="mt-6 lg:mt-0 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:justify-center lg:gap-4">
+            {/* Continuous horizontal beam across 7 stages */}
+            <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/[0.09]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-teal-300 transition-all duration-500 ease-out"
+                style={{
+                  width: `${progressPct}%`,
+                  boxShadow: "0 0 14px rgba(56,189,248,0.65)",
                 }}
-                className={`group relative flex flex-col justify-between rounded-xl border p-4 text-left backdrop-blur-md transition-all duration-300 ${
-                  active
-                    ? "titanium-surface border-sky-300/60 shadow-[0_0_28px_-8px_rgba(56,189,248,0.5)]"
-                    : lit
-                      ? "border-sky-400/28 bg-[#081224]/55"
-                      : "border-white/10 bg-[#060C18]/35 hover:border-white/25"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.2em]">
-                    <span className={lit ? "text-sky-300" : "text-[#7993B3]"}>
-                      {stage.step}
-                    </span>
-                    <span
-                      className={`h-2 w-2 rotate-45 border transition-all duration-300 ${
-                        active
-                          ? "scale-125 border-sky-300 bg-sky-300 shadow-[0_0_10px_#38bdf8]"
-                          : lit
-                            ? "border-sky-300/70 bg-sky-300/40"
-                            : "border-[#56708E] bg-transparent"
-                      }`}
-                    />
-                  </div>
-                  <h3 className="mt-4 text-sm font-medium text-white">
-                    {stage.name}
-                  </h3>
-                </div>
+              />
+            </div>
 
-                <div className="mt-6 h-[2.5px] w-full overflow-hidden rounded-full bg-white/10">
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${
-                      lit ? "bg-gradient-to-r from-sky-400 to-teal-300" : "bg-white/20"
+            {/* Connected Geometric Stage Structure */}
+            <div className="relative mt-3 grid gap-2.5 sm:grid-cols-2 lg:mt-0 lg:grid-cols-7">
+              {PROPOSED_STAGES.map((stage, idx) => {
+                const lit = idx <= activeStep;
+                const active = idx === activeStep;
+                return (
+                  <button
+                    key={stage.step}
+                    type="button"
+                    onClick={() => selectStep(idx, true)}
+                    onMouseEnter={() => selectStep(idx, false)}
+                    onMouseLeave={() => {
+                      manualOverrideRef.current = false;
+                    }}
+                    className={`group relative flex flex-col justify-between rounded-xl border p-3.5 text-left backdrop-blur-md transition-all duration-300 ${
+                      active
+                        ? "titanium-surface border-sky-300/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_18px_38px_-20px_rgba(56,189,248,0.45)]"
+                        : lit
+                          ? "border-sky-400/25 bg-[#081224]/55 hover:border-sky-300/40"
+                          : "border-white/[0.08] bg-[#060C18]/40 hover:border-white/25"
                     }`}
-                    style={{ width: `${((idx + 1) / 7) * 100}%` }}
-                  />
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                  >
+                    <div>
+                      <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] tabular-nums">
+                        <span className={active ? "text-sky-300" : lit ? "text-sky-300/80" : "text-[#7993B3]"}>
+                          {stage.step}
+                        </span>
+                        <span
+                          className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                            active
+                              ? "scale-125 bg-sky-300 shadow-[0_0_10px_#38bdf8] ring-2 ring-sky-300/30"
+                              : lit
+                                ? "bg-teal-300/75"
+                                : "border border-[#56708E] bg-transparent"
+                          }`}
+                        />
+                      </div>
+                      <h3
+                        className={`mt-2.5 text-[13px] font-medium leading-snug transition-colors ${
+                          active ? "text-white" : lit ? "text-[#E2EDF8]" : "text-[#A3B8D0] group-hover:text-white"
+                        }`}
+                      >
+                        {stage.name}
+                      </h3>
+                    </div>
 
-        {/* Animated Stage Detail Readout */}
-        <SpotlightCard className="mt-6 p-6 sm:p-8">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.step}
-              initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: MOTION_TOKENS.ease.outExpo }}
-              className="grid items-center gap-6 lg:grid-cols-12"
-            >
-              <div className="lg:col-span-5">
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-sky-300">
-                  STAGE {current.step} · {current.name.toUpperCase()}
-                </p>
-                <p className="mt-3 text-lg font-light leading-relaxed text-white">
-                  {current.focus}
-                </p>
-              </div>
-              <div className="grid gap-4 border-t border-white/10 pt-4 sm:grid-cols-2 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#849FBE]">
-                    Enabling Stack
-                  </p>
-                  <p className="mt-1.5 text-sm text-[#D6E4F5]">{current.tooling}</p>
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#849FBE]">
-                    Stage Outcome
-                  </p>
-                  <p className="mt-1.5 text-sm text-teal-200">{current.outcome}</p>
-                </div>
-              </div>
-              <div className="flex justify-start lg:col-span-2 lg:justify-end">
-                <MagneticButton variant="outlined" href="/enquiry?need=SAP+Implementation" cursorLabel="START">
-                  Start Discovery
-                </MagneticButton>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </SpotlightCard>
+                    <div className="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.08]">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${
+                          lit ? "bg-gradient-to-r from-sky-400 to-teal-300" : "bg-white/15"
+                        }`}
+                        style={{ width: `${((idx + 1) / PROPOSED_STAGES.length) * 100}%` }}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Animated Stage Detail Inspector */}
+            <SpotlightCard className="mt-4 p-5 sm:p-6 lg:mt-0 lg:p-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.step}
+                  initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22, ease: MOTION_TOKENS.ease.outExpo }}
+                  className="grid items-center gap-5 lg:grid-cols-12"
+                >
+                  <div className="lg:col-span-5">
+                    <div className="inline-flex items-center gap-2 rounded-md border border-sky-300/20 bg-sky-400/[0.06] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
+                      <span className="h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
+                      STAGE {current.step} · {current.name.toUpperCase()}
+                    </div>
+                    <p className="mt-2.5 text-[15.5px] font-light leading-[1.55] text-white sm:text-[17px]">
+                      {current.focus}
+                    </p>
+                  </div>
+
+                  <div className="grid gap-3.5 border-t border-white/[0.08] pt-4 sm:grid-cols-2 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+                    <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+                      <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#849FBE]">
+                        Enabling Stack
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {toolingItems.map((tool) => (
+                          <span
+                            key={tool}
+                            className="rounded-md border border-white/[0.09] bg-[#060C18]/70 px-2 py-0.5 font-mono text-[10px] text-[#CFE0F5]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-teal-300/15 bg-teal-400/[0.04] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-teal-300 shadow-[0_0_8px_rgba(45,212,191,0.7)]" />
+                        <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-teal-300/90">
+                          Stage Outcome
+                        </p>
+                      </div>
+                      <p className="mt-1.5 text-[13px] leading-snug text-[#E6F2FC]">
+                        {current.outcome}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-start lg:col-span-2 lg:justify-end">
+                    <MagneticButton variant="outlined" href="/enquiry?need=SAP+Implementation" cursorLabel="START">
+                      Start Discovery
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </MagneticButton>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </SpotlightCard>
+          </div>
+
+          {/* Bottom Progress & Stage Rail */}
+          <div className="mt-4 flex shrink-0 items-center justify-between gap-4 lg:mt-0">
+            <div className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E86A3] lg:flex">
+              <span>Scroll or hover stages</span>
+              <span className="text-sky-300/80 tabular-nums">{Math.round(progressPct)}%</span>
+            </div>
+
+            <div className="mx-auto flex items-center justify-center gap-1.5 lg:mx-0">
+              {PROPOSED_STAGES.map((stage, i) => {
+                const active = i === activeStep;
+                return (
+                  <button
+                    key={stage.step}
+                    type="button"
+                    aria-label={`Select stage ${stage.step}: ${stage.name}`}
+                    onClick={() => selectStep(i, true)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      active
+                        ? "w-7 bg-gradient-to-r from-sky-300 to-teal-300 shadow-[0_0_12px_rgba(56,189,248,0.45)]"
+                        : "w-1.5 bg-white/20 hover:bg-white/45"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E86A3] lg:block">
+              07-Stage SAP Activate
+            </div>
+          </div>
         </div>
       </div>
     </section>

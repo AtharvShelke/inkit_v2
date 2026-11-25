@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about-us",
     "/gcc",
     "/insights",
+    "/blogs",
+    "/gallery",
     "/careers",
     "/enquiry",
     "/contact-us",

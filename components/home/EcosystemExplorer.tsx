@@ -145,9 +145,9 @@ export function EcosystemExplorer() {
         <div
           ref={stickyRef}
           data-sticky-stage
-          className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:sticky lg:top-[76px] lg:flex lg:min-h-[calc(100svh-84px)] lg:flex-col lg:justify-center lg:px-12 lg:py-5"
+          className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:sticky lg:top-[76px] lg:flex lg:min-h-[calc(100svh-80px)] lg:flex-col lg:justify-center lg:px-12 lg:py-3"
         >
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3">
               <MonoLabel>INTERACTIVE TECHNOLOGY ECOSYSTEM</MonoLabel>
@@ -160,10 +160,10 @@ export function EcosystemExplorer() {
               mode="scrub"
               highlightWords={["SAP", "Enterprise"]}
               text="Explore Our Connected SAP & Enterprise Landscape."
-              className="mt-3 text-[clamp(1.85rem,3.4vw,3rem)] font-light leading-[1.06] tracking-[-0.028em] text-white"
+              className="mt-1.5 text-[clamp(1.65rem,2.9vw,2.55rem)] font-light leading-[1.06] tracking-[-0.028em] text-white"
             />
           </div>
-          <p className="max-w-sm font-mono text-[10px] leading-relaxed uppercase tracking-[0.15em] text-[#8DA7C4]">
+          <p className="max-w-sm font-mono text-[9.5px] leading-relaxed uppercase tracking-[0.15em] text-[#8DA7C4]">
             Grouping is presentation-only to help you navigate capabilities — not an official SAP taxonomy.
           </p>
         </div>
@@ -172,7 +172,7 @@ export function EcosystemExplorer() {
         <div
           role="tablist"
           aria-label="Enterprise technology ecosystem categories"
-          className="mt-6 grid gap-2 rounded-2xl border border-white/[0.08] bg-[#060B14]/55 p-1.5 backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-5"
+          className="mt-3.5 grid gap-1.5 rounded-2xl border border-white/[0.09] bg-[#070C16]/75 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_16px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-2xl sm:grid-cols-2 lg:grid-cols-5"
         >
           {ECOSYSTEM_CATEGORIES.map((cat, idx) => {
             const selected = cat === activeCategory;
@@ -184,26 +184,26 @@ export function EcosystemExplorer() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => handleCategorySwitch(cat)}
-                className={`relative flex flex-col items-start rounded-xl px-3.5 py-2.5 text-left transition-colors duration-200 ${
+                className={`relative flex flex-col items-start rounded-xl px-3 py-2 text-left transition-colors duration-200 active:scale-[0.985] ${
                   selected
                     ? "text-white"
-                    : "text-[#9AB1CC] hover:bg-white/[0.03] hover:text-white"
+                    : "text-[#9AB1CC] hover:bg-white/[0.035] hover:text-white"
                 }`}
               >
                 {selected && (
                   <motion.span
                     layoutId="eco-active-tab"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="titanium-surface absolute inset-0 -z-10 rounded-xl border-sky-300/45"
+                    transition={MOTION_TOKENS.ease.appleSpring}
+                    className="titanium-surface absolute inset-0 -z-10 rounded-xl border-sky-300/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_24px_-12px_rgba(0,0,0,0.75)]"
                   />
                 )}
-                <div className="flex w-full items-center justify-between font-mono text-[9.5px] tracking-[0.16em]">
+                <div className="flex w-full items-center justify-between font-mono text-[9px] tabular-nums tracking-[0.16em]">
                   <span style={{ color: selected ? catColor : "#7993B3" }}>
                     0{idx + 1}
                   </span>
                   <span className="text-[#7D97B8]">{count} NODES</span>
                 </div>
-                <span className="mt-1 text-[12.5px] font-medium leading-snug">
+                <span className="mt-0.5 text-[12px] font-medium leading-snug tracking-[-0.01em]">
                   {cat}
                 </span>
               </button>
@@ -212,21 +212,21 @@ export function EcosystemExplorer() {
         </div>
 
         {/* Interactive Spatial Bento Grid + Animated Detail Inspector */}
-        <div className="mt-4 grid gap-5 lg:grid-cols-12">
-          <SpotlightCard className="arch-grid p-5 sm:p-6 lg:col-span-7">
-            <div className="mb-3 flex items-center justify-between gap-4">
+        <div className="mt-3 grid gap-4 lg:grid-cols-12">
+          <SpotlightCard className="arch-grid rounded-2xl p-4 sm:p-5 lg:col-span-7">
+            <div className="mb-2 flex items-center justify-between gap-4">
               <div>
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#8EA7C4]">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8EA7C4]">
                   ACTIVE PILLAR
                 </p>
-                <p className="mt-0.5 text-base font-light text-white">
+                <p className="mt-0.5 text-[15.5px] font-light tracking-[-0.015em] text-white">
                   {activeCategory}
                 </p>
               </div>
               <span
-                className="inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em]"
+                className="inline-flex items-center gap-2 rounded-full border px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] backdrop-blur-md"
                 style={{
-                  borderColor: `${accent}45`,
+                  borderColor: `${accent}40`,
                   color: accent,
                   backgroundColor: `${accent}12`,
                 }}
@@ -239,7 +239,7 @@ export function EcosystemExplorer() {
               </span>
             </div>
 
-            <p className="mb-4 max-w-xl text-xs leading-relaxed text-[#B6CAE0] sm:text-sm">
+            <p className="mb-3 line-clamp-2 max-w-xl text-xs leading-relaxed text-[#B6CAE0] sm:text-[13px]">
               {CATEGORY_DESCRIPTIONS[activeCategory]}
             </p>
 
@@ -247,11 +247,11 @@ export function EcosystemExplorer() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeCategory}
-                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.24, ease: MOTION_TOKENS.ease.outExpo }}
-                className={`grid gap-2.5 sm:grid-cols-2 ${
+                initial={reducedMotion ? false : { opacity: 0, y: 10, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={reducedMotion ? undefined : { opacity: 0, y: -8, filter: "blur(4px)" }}
+                transition={{ duration: 0.24, ease: MOTION_TOKENS.ease.smooth }}
+                className={`grid gap-2 sm:grid-cols-2 ${
                   categoryServices.length > 6 ? "lg:grid-cols-3" : ""
                 }`}
               >
@@ -267,45 +267,45 @@ export function EcosystemExplorer() {
                         setSelectedSlug(svc.slug);
                       }}
                       onMouseEnter={() => setSelectedSlug(svc.slug)}
-                      className={`group relative flex items-start justify-between gap-2.5 rounded-xl border text-left transition-all duration-200 ${
-                        dense ? "p-3" : "p-3.5"
+                      className={`group relative flex items-start justify-between gap-2 overflow-hidden rounded-xl border text-left transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
+                        dense ? "p-2.5" : "p-3"
                       } ${
                         isSelected
-                          ? "border-sky-300/60 bg-[#0D1C34]/80 shadow-[0_0_26px_-10px_rgba(56,189,248,0.45)]"
-                          : "border-white/[0.08] bg-[#060C18]/45 hover:border-white/22 hover:bg-[#0A1529]/65"
+                          ? "border-sky-300/45 bg-gradient-to-b from-sky-400/[0.12] to-sky-500/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_0_28px_-10px_rgba(56,189,248,0.42)]"
+                          : "border-white/[0.08] bg-white/[0.025] hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.055]"
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span
-                            className="h-1.5 w-1.5 shrink-0 rounded-full transition-transform group-hover:scale-125"
+                            className="h-1.5 w-1.5 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-125"
                             style={{
                               backgroundColor: isSelected ? accent : "#56708E",
                               boxShadow: isSelected ? `0 0 10px ${accent}` : "none",
                             }}
                           />
-                          <span className="truncate font-mono text-[9px] uppercase tracking-[0.15em] text-[#8AA3C0]">
+                          <span className="truncate font-mono text-[8.5px] tabular-nums uppercase tracking-[0.15em] text-[#8AA3C0]">
                             {svc.vendor} · {String(idx + 1).padStart(2, "0")}
                           </span>
                         </div>
                         <h3
-                          className={`mt-1 font-medium leading-snug text-white ${
-                            dense ? "text-[13px]" : "text-sm"
+                          className={`mt-0.5 font-medium leading-snug tracking-[-0.01em] text-white ${
+                            dense ? "text-[12.5px]" : "text-[13.5px]"
                           }`}
                         >
                           {svc.name}
                         </h3>
                         {!dense && (
-                          <p className="mt-0.5 line-clamp-1 text-xs leading-relaxed text-[#9CB3CE]">
+                          <p className="mt-0.5 line-clamp-1 text-[11.5px] leading-snug text-[#9CB3CE]">
                             {svc.shortSummary}
                           </p>
                         )}
                       </div>
                       <ArrowUpRight
-                        className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+                        className={`h-3.5 w-3.5 shrink-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isSelected
                             ? "translate-x-0.5 -translate-y-0.5 text-sky-300"
-                            : "text-[#637B99] group-hover:text-white"
+                            : "text-[#637B99] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
                         }`}
                       />
                     </button>
@@ -317,46 +317,53 @@ export function EcosystemExplorer() {
 
           {/* Right: Live Selected Node Inspector + CTA */}
           {activeService && (
-            <SpotlightCard className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-5">
+            <SpotlightCard className="relative flex flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-5 lg:col-span-5">
+              {/* Subtle pillar-tinted ambient glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full opacity-[0.14] blur-3xl transition-colors duration-500"
+                style={{ backgroundColor: accent }}
+              />
+
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeService.slug}
-                  initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22, ease: MOTION_TOKENS.ease.outExpo }}
-                  className="flex h-full flex-col justify-between"
+                  initial={reducedMotion ? false : { opacity: 0, y: 8, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={reducedMotion ? undefined : { opacity: 0, y: -6, filter: "blur(4px)" }}
+                  transition={{ duration: 0.22, ease: MOTION_TOKENS.ease.smooth }}
+                  className="relative z-10 flex h-full flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
+                    <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
+                      <div className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-sky-300">
                         <Layers className="h-3.5 w-3.5" />
                         <span>{activeService.vendor} SOLUTION</span>
                       </div>
-                      <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#8AA3C0]">
+                      <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#9EB7D4]">
                         {activeService.category}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 text-xl font-light tracking-tight text-white sm:text-2xl">
+                    <h3 className="mt-3 text-lg font-light tracking-[-0.02em] text-white sm:text-xl">
                       {activeService.name}
                     </h3>
 
-                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#C4D5E8]">
+                    <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#C4D5E8]">
                       {activeService.overview[0] || activeService.shortSummary}
                     </p>
 
-                    <div className="mt-4">
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#86A0BE]">
+                    <div className="mt-3">
+                      <p className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#86A0BE]">
                         Verified Capabilities
                       </p>
-                      <ul className="space-y-1.5">
+                      <ul className="space-y-1">
                         {activeService.capabilities.slice(0, 4).map((cap) => (
                           <li
                             key={cap}
-                            className="flex items-start gap-2.5 text-xs text-[#E2EEF9] sm:text-sm"
+                            className="flex items-start gap-2 text-xs text-[#E2EEF9] sm:text-[13px]"
                           >
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-300" />
                             <span>{cap}</span>
                           </li>
                         ))}
@@ -364,8 +371,8 @@ export function EcosystemExplorer() {
                     </div>
                   </div>
 
-                  <div className="mt-5 border-t border-white/10 pt-4">
-                    <div className="flex flex-wrap items-center gap-3">
+                  <div className="mt-3.5 border-t border-white/[0.08] pt-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <MagneticButton
                         variant="primary"
                         cursorLabel="VIEW"
@@ -384,13 +391,16 @@ export function EcosystemExplorer() {
                       </MagneticButton>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between text-xs text-[#8DA7C4]">
+                    <div className="mt-2.5 flex items-center justify-between text-[11.5px] text-[#8DA7C4]">
                       <span>Need a tailored architecture walkthrough?</span>
                       <Link
                         href="/services"
-                        className="font-mono text-[10px] uppercase tracking-[0.15em] text-sky-300 hover:underline"
+                        className="group inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.15em] text-sky-300 transition-colors hover:text-sky-200"
                       >
-                        All 32 Solutions →
+                        <span>All 32 Solutions</span>
+                        <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
+                          →
+                        </span>
                       </Link>
                     </div>
                   </div>

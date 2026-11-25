@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import {
   CATEGORY_DESCRIPTIONS,
   ECOSYSTEM_CATEGORIES,
-  getServicesByCategory,
+  getServices,
 } from "@/lib/cms";
-import { MonoLabel } from "@/components/ui/MonoLabel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { KineticText } from "@/components/ui/KineticText";
-import { ScrollLineDraw } from "@/components/ui/MotionPrimitives";
+import {
+  ServicesCatalog,
+  type ServiceCardItem,
+} from "@/components/services/ServicesCatalog";
+import {
+  HeroScrollCue,
+  ServicesScrollProgress,
+} from "@/components/services/ServicesScrollIndicator";
 
 export const metadata: Metadata = {
   title: "SAP & Enterprise Services",
@@ -20,97 +25,94 @@ export const metadata: Metadata = {
   },
 };
 
+const APPLE_SPECS = [
+  { value: "32", label: "Enterprise capabilities" },
+  { value: "5", label: "Core ecosystem pillars" },
+  { value: "SAP & Oracle", label: "Certified cloud practices" },
+  { value: "14 weeks", label: "Fastest packaged go-live" },
+] as const;
+
 export default function ServicesIndexPage() {
+  const allServices = getServices();
+  const cardServices: ServiceCardItem[] = allServices.map((svc) => ({
+    slug: svc.slug,
+    name: svc.name,
+    shortSummary: svc.shortSummary,
+    category: svc.category,
+    vendor: svc.vendor,
+    capabilities: svc.capabilities,
+  }));
+
   return (
     <main className="relative z-10">
-      {/* Hero */}
-      <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24">
-        <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-          <MonoLabel>ENTERPRISE CAPABILITIES · 32 SOLUTIONS</MonoLabel>
-          <KineticText
-            as="h1"
-            mode="word"
-            immediate
-            gradientFromWord={4}
-            text="SAP, Oracle & Cloud Engineering Built for Measurable Outcomes."
-            className="mt-5 max-w-4xl text-[clamp(2.3rem,5vw,4.3rem)] font-light leading-[1.06] tracking-[-0.03em] text-white"
-          />
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#BED1E6] sm:text-lg">
-            From S/4HANA Cloud and RISE with SAP to Customer Experience, SuccessFactors, PeopleSoft CoE, and BTP AI extensions — explore our full service portfolio.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <MagneticButton variant="primary" href="/enquiry" cursorLabel="TALK">
-              Start a Conversation
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </MagneticButton>
-            <MagneticButton variant="outlined" href="/solutions" cursorLabel="VIEW">
-              View Packaged Solutions
-            </MagneticButton>
+      <ServicesScrollProgress />
+      {/* Apple Keynote-style Hero */}
+      <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 pb-5 sm:pt-28 sm:pb-7">
+        {/* Soft overhead studio light */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(148,197,255,0.11)_0%,transparent_68%)] blur-3xl"
+        />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-6 sm:px-10 lg:px-12">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-[12.5px] font-medium tracking-[0.02em] text-sky-300/90">
+              Enterprise Capabilities
+            </p>
+
+            <KineticText
+              as="h1"
+              mode="word"
+              immediate
+              gradientFromWord={4}
+              text="SAP, Oracle & Cloud Engineering. Built for Measurable Outcomes."
+              className="mt-3 text-[clamp(2.1rem,4.4vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.035em] text-white"
+            />
+
+            <p className="mx-auto mt-4 max-w-2xl text-[15.5px] leading-[1.55] tracking-[-0.01em] text-[#9FB1C6] sm:text-[17px]">
+              From S/4HANA Cloud and RISE with SAP to Customer Experience,
+              SuccessFactors, PeopleSoft CoE, and BTP AI extensions.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <MagneticButton variant="primary" href="/enquiry" cursorLabel="TALK">
+                Start a Conversation
+              </MagneticButton>
+              <MagneticButton
+                variant="outlined"
+                href="/solutions"
+                cursorLabel="VIEW"
+              >
+                <span>Packaged Solutions</span>
+                <ChevronRight className="h-4 w-4 opacity-75" />
+              </MagneticButton>
+            </div>
+          </div>
+
+          {/* Apple-style Spec Bar */}
+          <div className="mx-auto mt-10 grid w-full max-w-4xl grid-cols-2 gap-y-5 border-y border-white/[0.08] py-5 sm:mt-12 sm:grid-cols-4 sm:gap-x-8 sm:py-6">
+            {APPLE_SPECS.map((spec) => (
+              <div key={spec.label} className="text-center">
+                <p className="headline-gradient-soft text-xl font-medium tracking-[-0.025em] tabular-nums sm:text-2xl">
+                  {spec.value}
+                </p>
+                <p className="mt-1 text-[12.5px] text-[#8A9DB3]">{spec.label}</p>
+              </div>
+            ))}
           </div>
         </div>
+
+        <HeroScrollCue targetId="services-catalog" />
       </section>
 
-      {/* Grouped Categories */}
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-[1380px] space-y-20 px-5 sm:px-8 lg:px-12">
-          {ECOSYSTEM_CATEGORIES.map((category, idx) => {
-            const list = getServicesByCategory(category);
-            return (
-              <div key={category} className="space-y-8">
-                <ScrollLineDraw />
-                <div className="flex flex-col justify-between gap-4 pb-2 lg:flex-row lg:items-end">
-                  <div>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-400">
-                      PILLAR 0{idx + 1}
-                    </span>
-                    <h2 className="mt-2 text-3xl font-light tracking-tight text-white sm:text-4xl">
-                      {category}
-                    </h2>
-                  </div>
-                  <p className="max-w-xl text-sm text-[#A4BBD4]">
-                    {CATEGORY_DESCRIPTIONS[category]}
-                  </p>
-                </div>
-
-                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {list.map((svc) => (
-                    <Link
-                      key={svc.slug}
-                      href={`/services/${svc.slug}`}
-                      data-cursor="OPEN"
-                      className="titanium-surface-interactive group flex flex-col justify-between rounded-2xl p-6 hover:-translate-y-0.5"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#7792B2]">
-                          <span>{svc.vendor}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-[#7792B2] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky-300" />
-                        </div>
-                        <h3 className="mt-3 text-xl font-normal text-white transition-colors group-hover:text-sky-200">
-                          {svc.name}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#9BB2CD]">
-                          {svc.shortSummary}
-                        </p>
-                      </div>
-
-                      <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-4">
-                        {svc.capabilities.slice(0, 2).map((cap) => (
-                          <span
-                            key={cap}
-                            className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-[#B7C9DF]"
-                          >
-                            {cap}
-                          </span>
-                        ))}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      {/* Interactive Apple Glass Catalog */}
+      <div id="services-catalog" className="scroll-mt-20">
+        <ServicesCatalog
+          services={cardServices}
+          categories={ECOSYSTEM_CATEGORIES}
+          categoryDescriptions={CATEGORY_DESCRIPTIONS}
+        />
+      </div>
     </main>
   );
 }
