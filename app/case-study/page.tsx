@@ -38,44 +38,43 @@ export default function CaseStudiesIndexPage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="light-canvas arch-grid-light border-t border-[#0B1220]/10 py-20 sm:py-28">
         <div className="mx-auto grid max-w-[1380px] gap-6 px-5 sm:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12">
           {studies.map((cs) => (
             <Link
               key={cs.slug}
               href={`/case-study/${cs.slug}`}
               data-cursor="VIEW"
-              className="titanium-surface-interactive group flex flex-col justify-between overflow-hidden rounded-2xl hover:-translate-y-1"
+              className="editorial-card-light group flex flex-col justify-between overflow-hidden rounded-3xl hover:-translate-y-1"
             >
               <div>
-                <div className="relative h-52 w-full overflow-hidden border-b border-white/10">
+                <div className="relative h-52 w-full overflow-hidden border-b border-[#0B1220]/8">
                   <ImageReveal
                     src={cs.thumbnailImage}
                     alt={cs.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     containerClassName="h-full w-full"
-                    className="object-cover opacity-85 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+                    className="object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060A12]/90 via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-[#04070D]/80 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-sky-200 backdrop-blur-md">
+                  <span className="absolute left-4 top-4 rounded-full bg-[#0B1220]/85 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#5EEAD4] backdrop-blur-md">
                     {cs.category}
                   </span>
                 </div>
                 <div className="p-6">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7A94B5]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#64748B]">
                     {cs.industry} · {cs.region}
                   </p>
-                  <h2 className="mt-2 text-xl font-normal text-white transition-colors group-hover:text-sky-200">
+                  <h2 className="mt-2 text-xl font-medium text-[#0B1220] transition-colors group-hover:text-[#00A397]">
                     {cs.client}
                   </h2>
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#9BB2CD]">
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#475569]">
                     {cs.overview}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-white/[0.08] px-6 py-3.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-sky-300">
+              <div className="flex items-center justify-between border-t border-[#0B1220]/8 px-6 py-3.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#00A397]">
                 <span>Read Case Study</span>
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
@@ -83,16 +82,16 @@ export default function CaseStudiesIndexPage() {
           ))}
         </div>
 
-        <div className="mx-auto mt-16 flex max-w-[1380px] flex-col items-start justify-between gap-6 border-t border-white/10 px-5 pt-12 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <div className="mx-auto mt-16 flex max-w-[1380px] flex-col items-start justify-between gap-6 border-t border-[#0B1220]/10 px-5 pt-12 sm:flex-row sm:items-center sm:px-8 lg:px-12">
           <div>
-            <h2 className="text-2xl font-light text-white">
+            <h2 className="text-2xl font-light text-[#0B1220]">
               Want similar outcomes for your landscape?
             </h2>
-            <p className="mt-1 text-sm text-[#95ADC9]">
+            <p className="mt-1 text-sm text-[#475569]">
               Share your systems and timeline to schedule an architecture briefing.
             </p>
           </div>
-          <MagneticButton variant="primary" href="/enquiry" cursorLabel="TALK">
+          <MagneticButton variant="teal" href="/enquiry" cursorLabel="TALK">
             Start a Conversation
             <ArrowUpRight className="h-3.5 w-3.5" />
           </MagneticButton>

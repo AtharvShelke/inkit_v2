@@ -86,16 +86,16 @@ export function ChapterProgressHud() {
       aria-label="Landing page navigation directions"
       className={
         variant === "desktop"
-          ? "absolute right-12 top-1/2 w-[310px] -translate-y-1/2 overflow-hidden rounded-2xl border border-white/[0.12] bg-[#060A13]/92 p-3.5 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
-          : "mb-2.5 w-[min(92vw,360px)] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#060A13]/94 p-3.5 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.92)] backdrop-blur-2xl"
+          ? "absolute right-12 top-1/2 w-[310px] -translate-y-1/2 overflow-hidden rounded-[14px] border border-white/[0.1] bg-[#0A0D0E]/96 p-3.5 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+          : "mb-2.5 w-[min(92vw,360px)] overflow-hidden rounded-[14px] border border-white/[0.1] bg-[#0A0D0E]/96 p-3.5 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.92)] backdrop-blur-xl"
       }
     >
       <div className="mb-2.5 flex items-center justify-between border-b border-white/[0.08] pb-2.5">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-300">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00A397]">
             Page Navigation
           </p>
-          <p className="mt-0.5 text-[11px] text-[#9BB2CD]">
+          <p className="mt-0.5 text-[11px] text-[#A0AAA7]">
             Jump to any section ({String(pct).padStart(2, "0")}% explored)
           </p>
         </div>

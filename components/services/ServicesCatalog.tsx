@@ -45,28 +45,28 @@ function AppleServiceCard({ svc }: { svc: ServiceCardItem }) {
     <Link
       href={`/services/${svc.slug}`}
       data-cursor="OPEN"
-      className="group relative flex flex-col justify-between rounded-[24px] border border-white/[0.08] bg-gradient-to-b from-white/[0.055] to-white/[0.02] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_48px_-28px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-white/[0.18] hover:from-white/[0.08] hover:to-white/[0.03] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_60px_-24px_rgba(0,0,0,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 sm:p-8"
+      className="group relative flex flex-col justify-between rounded-[16px] border border-white/[0.09] bg-[#101516] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_20px_48px_-28px_rgba(0,0,0,0.85)] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#00A397]/45 hover:bg-[#151B1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A397]/70 sm:p-8"
     >
       <div>
-        <p className="text-[12px] font-medium tracking-[0.01em] text-[#8E9FB4]">
+        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#697571]">
           {svc.vendor}
         </p>
 
-        <h3 className="mt-2.5 text-[21px] font-medium leading-[1.25] tracking-[-0.02em] text-white">
+        <h3 className="font-display mt-2.5 text-[21px] font-medium leading-[1.25] tracking-[-0.02em] text-[#F3F6F5]">
           {svc.name}
         </h3>
 
-        <p className="mt-3 line-clamp-3 text-[14.5px] leading-[1.6] text-[#9DB0C4]">
+        <p className="mt-3 line-clamp-3 text-[14.5px] leading-[1.6] text-[#A0AAA7]">
           {svc.shortSummary}
         </p>
       </div>
 
-      <div className="mt-7 flex items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
-        <span className="truncate text-[12.5px] text-[#7E92A8]">
+      <div className="mt-7 flex items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
+        <span className="truncate text-[12.5px] text-[#697571]">
           {svc.capabilities.slice(0, 2).join(" · ")}
         </span>
 
-        <span className="inline-flex shrink-0 items-center gap-0.5 text-[13px] font-medium text-sky-300 transition-colors group-hover:text-sky-200">
+        <span className="inline-flex shrink-0 items-center gap-0.5 text-[13px] font-medium text-[#00A397] transition-colors group-hover:text-[#2DD4BF]">
           <span>Learn more</span>
           <ChevronRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5" />
         </span>

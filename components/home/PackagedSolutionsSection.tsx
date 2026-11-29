@@ -31,9 +31,9 @@ export function PackagedSolutionsSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <MonoLabel tone="light">04 · PACKAGED PRODUCTS &amp; ACCELERATORS</MonoLabel>
-            <h2 className="mt-4 max-w-2xl text-[clamp(2.1rem,4vw,3.6rem)] font-light leading-[1.06] tracking-[-0.035em] text-[#0B1220]">
+            <h2 className="type-section mt-4 max-w-2xl text-[#0A0D0E]">
               Pre-engineered accelerators for{" "}
-              <span className="font-normal text-[#00A397]">rapid go-live.</span>
+              <span className="text-[#00A397]">rapid go-live.</span>
             </h2>
           </div>
 
@@ -62,18 +62,18 @@ export function PackagedSolutionsSection() {
                   setHoveredStage(null);
                 }}
                 data-cursor="OPEN"
-                className={`relative inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 text-[13px] font-medium transition-all duration-200 ${
+                className={`relative inline-flex items-center gap-2.5 rounded-[10px] px-4 py-2.5 text-[13px] font-medium transition-all duration-200 ${
                   isSelected
-                    ? "bg-[#0B1220] text-white shadow-[0_10px_24px_-10px_rgba(11,18,32,0.5)]"
-                    : "border border-[#0B1220]/12 bg-white text-[#3B4B63] hover:border-[#00A397]/60 hover:text-[#0B1220]"
+                    ? "bg-[#0A0D0E] text-[#F3F6F5] shadow-[0_10px_24px_-10px_rgba(10,13,14,0.4)]"
+                    : "border border-[#0A0D0E]/12 bg-white text-[#434E4B] hover:border-[#00A397]/60 hover:text-[#0A0D0E]"
                 }`}
               >
                 <span>{pkg.name}</span>
                 <span
-                  className={`rounded-full px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.12em] ${
+                  className={`rounded-[6px] px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.12em] ${
                     isSelected
-                      ? "bg-[#00A397]/25 text-[#5EEAD4]"
-                      : "bg-[#F3EFE7] text-[#64748B]"
+                      ? "bg-[#00A397]/25 text-[#2DD4BF]"
+                      : "bg-[#F1F3EF] text-[#697571]"
                   }`}
                 >
                   {pkg.timeline}
@@ -172,31 +172,31 @@ export function PackagedSolutionsSection() {
 
             {/* Right: Dark Architectural Product UI Frame (Apple/Linear contrast) */}
             <div className="lg:col-span-6">
-              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#0B1220]/15 bg-[#060B15] p-6 text-white shadow-[0_32px_70px_-28px_rgba(11,18,32,0.45)] sm:p-8">
+              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[18px] border border-[#0A0D0E]/15 bg-[#0A0D0E] p-6 text-[#F3F6F5] shadow-[0_32px_70px_-28px_rgba(10,13,14,0.45)] sm:p-8">
                 {/* Subtle ambient */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#00A397]/20 blur-[80px]"
+                  className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#00A397]/15 blur-[80px]"
                 />
 
                 {/* Window Chrome */}
                 <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-4">
                   <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#00A397]" />
-                    <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#9BB2CD]">
+                    <span className="h-2 w-2 rounded-full bg-white/20" />
+                    <span className="h-2 w-2 rounded-full bg-white/20" />
+                    <span className="h-2 w-2 rounded-full bg-[#00A397]" />
+                    <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A0AAA7]">
                       {current.name} · Execution Pipeline
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00A397]/30 bg-[#00A397]/15 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#5EEAD4]">
+                  <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#00A397]/30 bg-[#00A397]/15 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#2DD4BF]">
                     <Workflow className="h-3 w-3" />
                     {current.workflowStages.length} Stages
                   </span>
                 </div>
 
                 {/* Interactive Connected Workflow Stages */}
-                <div className="relative z-10 my-6 space-y-3">
+                <div className="relative z-10 my-6 space-y-2.5">
                   {current.workflowStages.map((stage, idx) => {
                     const isActive = hoveredStage === idx;
                     return (
@@ -204,29 +204,29 @@ export function PackagedSolutionsSection() {
                         key={stage}
                         onMouseEnter={() => setHoveredStage(idx)}
                         onMouseLeave={() => setHoveredStage(null)}
-                        className={`group flex items-center justify-between gap-4 rounded-2xl border px-4 py-3.5 transition-all duration-200 ${
+                        className={`group flex items-center justify-between gap-4 rounded-[12px] border px-4 py-3.5 transition-all duration-200 ${
                           isActive
-                            ? "border-[#00A397]/60 bg-[#00A397]/[0.12] translate-x-1"
-                            : "border-white/[0.08] bg-white/[0.03] hover:border-white/20"
+                            ? "border-[#00A397]/60 bg-[#151B1C] translate-x-1"
+                            : "border-white/[0.08] bg-[#101516] hover:border-white/20"
                         }`}
                       >
                         <div className="flex items-center gap-3.5">
                           <span
-                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-medium tabular-nums transition-colors ${
+                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] font-mono text-[10px] font-medium tabular-nums transition-colors ${
                               isActive
                                 ? "bg-[#00A397] text-white"
-                                : "border border-white/15 bg-white/[0.04] text-[#8EA7C4]"
+                                : "border border-white/[0.1] bg-[#151B1C] text-[#A0AAA7]"
                             }`}
                           >
                             0{idx + 1}
                           </span>
-                          <span className="text-[13.5px] font-medium text-[#EBF3FC] sm:text-[14.5px]">
+                          <span className="text-[13.5px] font-medium text-[#F3F6F5] sm:text-[14.5px]">
                             {stage}
                           </span>
                         </div>
                         <CheckCircle2
                           className={`h-4 w-4 shrink-0 transition-colors ${
-                            isActive ? "text-[#5EEAD4]" : "text-white/25"
+                            isActive ? "text-[#00A397]" : "text-white/25"
                           }`}
                         />
                       </div>
@@ -235,11 +235,11 @@ export function PackagedSolutionsSection() {
                 </div>
 
                 {/* Bottom Footer Strip inside UI */}
-                <div className="relative z-10 flex items-center justify-between border-t border-white/[0.08] pt-4 text-[12px] text-[#8EA7C4]">
+                <div className="relative z-10 flex items-center justify-between border-t border-white/[0.08] pt-4 text-[12px] text-[#A0AAA7]">
                   <span>Target Delivery: {current.timeline}</span>
                   <Link
                     href={`/services/${current.relatedServiceSlug}`}
-                    className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5EEAD4] hover:text-white"
+                    className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#00A397] hover:text-[#2DD4BF]"
                   >
                     Core Platform
                     <ArrowUpRight className="h-3 w-3" />

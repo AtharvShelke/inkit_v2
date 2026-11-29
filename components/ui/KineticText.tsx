@@ -155,9 +155,9 @@ export function KineticText({
                 data-kt-token
                 className={`inline-block will-change-transform ${
                   isHighlighted
-                    ? "bg-gradient-to-b from-sky-200 to-sky-400 bg-clip-text text-transparent"
+                    ? "text-[#00A397]"
                     : isGradientWord
-                      ? "bg-gradient-to-r from-[#EFF5FC] via-[#A9C2DF] to-[#7493B8] bg-clip-text text-transparent"
+                      ? "bg-gradient-to-r from-[#F3F6F5] via-[#C6D1CE] to-[#8C9A96] bg-clip-text text-transparent"
                       : ""
                 }`}
               >

@@ -37,9 +37,9 @@ export default function InsightsIndexPage() {
       </section>
 
       {/* Press Releases */}
-      <section className="py-20">
+      <section className="light-stone border-t border-[#0B1220]/10 py-20">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-          <MonoLabel>PRESS RELEASES & AWARDS</MonoLabel>
+          <MonoLabel tone="light">PRESS RELEASES &amp; AWARDS</MonoLabel>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {pressReleases.map((item) => {
               const isExternal = item.newsType === "external" && item.externalUrl;
@@ -47,17 +47,17 @@ export default function InsightsIndexPage() {
                 <article
                   key={item.id}
                   id={item.slug}
-                  className="titanium-surface flex flex-col justify-between rounded-2xl p-6"
+                  className="editorial-card-light flex flex-col justify-between rounded-2xl p-6 sm:p-7"
                 >
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-sky-300">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#1976D2]">
                       {item.publishedDate} · {item.newsType.toUpperCase()}
                     </p>
-                    <h2 className="mt-2.5 text-xl font-normal text-white">
+                    <h2 className="mt-2.5 text-xl font-medium text-[#0B1220]">
                       {item.title}
                     </h2>
                     {item.excerpt && (
-                      <p className="mt-3 text-sm leading-relaxed text-[#9BB2CD]">
+                      <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                         {item.excerpt}
                       </p>
                     )}
@@ -67,7 +67,7 @@ export default function InsightsIndexPage() {
                       href={item.externalUrl!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-sky-300 hover:underline"
+                      className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#00A397] hover:underline"
                     >
                       Read Official Announcement
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -81,29 +81,29 @@ export default function InsightsIndexPage() {
       </section>
 
       {/* Articles / Blogs */}
-      <section className="py-20">
+      <section className="light-canvas border-t border-[#0B1220]/10 py-20">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-          <MonoLabel>THOUGHT LEADERSHIP & GUIDES · {blogs.length} ARTICLES</MonoLabel>
+          <MonoLabel tone="light">THOUGHT LEADERSHIP &amp; GUIDES · {blogs.length} ARTICLES</MonoLabel>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {blogs.map((blog) => (
               <Link
                 key={blog.slug}
                 href={`/insights/${blog.slug}`}
-                className="titanium-surface-interactive group flex flex-col justify-between rounded-2xl p-6"
+                className="editorial-card-light group flex flex-col justify-between rounded-2xl p-6"
               >
                 <div>
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#7A94B5]">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#64748B]">
                     <span>{blog.publishedDate}</span>
-                    <span className="text-teal-300">{blog.category}</span>
+                    <span className="text-[#00A397]">{blog.category}</span>
                   </div>
-                  <h2 className="mt-3 text-lg font-normal leading-snug text-white group-hover:text-sky-200">
+                  <h2 className="mt-3 text-lg font-medium leading-snug text-[#0B1220] group-hover:text-[#00A397]">
                     {blog.title}
                   </h2>
-                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#9BB2CD]">
+                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#475569]">
                     {blog.excerpt}
                   </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-sky-300">
+                <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#00A397]">
                   Read Article <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </Link>

@@ -60,12 +60,12 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 
   vec3 getScrollPalettePrimary(float s) {
-    vec3 c0 = vec3(0.04, 0.20, 0.39); // Hero: Apple Studio Sapphire
-    vec3 c1 = vec3(0.04, 0.27, 0.48); // Stats & Ecosystem: Electric Ice Cyan
-    vec3 c2 = vec3(0.04, 0.29, 0.32); // Services & Accelerators: Emerald Teal
-    vec3 c3 = vec3(0.22, 0.16, 0.11); // Case Studies & Voices: Warm Titanium Champagne
-    vec3 c4 = vec3(0.06, 0.18, 0.37); // Process & Insights: Deep Indigo
-    vec3 c5 = vec3(0.07, 0.33, 0.37); // Final CTA & Footer: Horizon Aquamarine
+    vec3 c0 = vec3(0.00, 0.24, 0.22); // Hero: Deep INKIT Teal
+    vec3 c1 = vec3(0.02, 0.16, 0.22); // Ecosystem: Deep Slate Teal
+    vec3 c2 = vec3(0.03, 0.22, 0.19); // Services: Forest Teal
+    vec3 c3 = vec3(0.06, 0.14, 0.22); // Case Studies: Deep Enterprise Blue
+    vec3 c4 = vec3(0.02, 0.19, 0.18); // Process: Obsidian Emerald
+    vec3 c5 = vec3(0.00, 0.28, 0.26); // Final CTA & Footer: Horizon Teal
 
     if (s < 0.20) return mix(c0, c1, smoothstep(0.0, 0.20, s));
     if (s < 0.40) return mix(c1, c2, smoothstep(0.20, 0.40, s));
@@ -75,12 +75,12 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 
   vec3 getScrollPaletteSecondary(float s) {
-    vec3 s0 = vec3(0.11, 0.43, 0.46); // Hero: subtle optical teal rim
-    vec3 s1 = vec3(0.17, 0.50, 0.70); // Ecosystem: crisp studio cyan
-    vec3 s2 = vec3(0.12, 0.48, 0.44); // Services: luminous mint-teal
-    vec3 s3 = vec3(0.44, 0.32, 0.20); // Case Studies: champagne specular
-    vec3 s4 = vec3(0.15, 0.38, 0.60); // Process: sapphire sheen
-    vec3 s5 = vec3(0.54, 0.84, 0.80); // Footer: pearlescent silver-teal horizon
+    vec3 s0 = vec3(0.00, 0.45, 0.42); // Hero: crisp INKIT teal rim
+    vec3 s1 = vec3(0.08, 0.36, 0.44); // Ecosystem: muted slate-teal
+    vec3 s2 = vec3(0.06, 0.40, 0.36); // Services: luminous teal
+    vec3 s3 = vec3(0.10, 0.30, 0.46); // Case Studies: enterprise blue sheen
+    vec3 s4 = vec3(0.05, 0.38, 0.34); // Process: deep teal
+    vec3 s5 = vec3(0.18, 0.56, 0.52); // Footer: subtle teal-silver horizon
 
     if (s < 0.20) return mix(s0, s1, smoothstep(0.0, 0.20, s));
     if (s < 0.40) return mix(s1, s2, smoothstep(0.20, 0.40, s));
@@ -96,11 +96,11 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     vec2 ptr = uPointer * 0.10;
     float scrollT = clamp(uScroll + uRouteBias * 0.22, 0.0, 1.0);
-    float t = uTime * 0.22;
+    float t = uTime * 0.18;
 
-    // Deep velvet obsidian base
-    vec3 baseObsidian = vec3(0.011, 0.015, 0.028);
-    vec3 deepMidnight = vec3(0.019, 0.032, 0.062);
+    // Deep ink obsidian base (#07090A -> #0A0D0E)
+    vec3 baseObsidian = vec3(0.027, 0.035, 0.039);
+    vec3 deepMidnight = vec3(0.039, 0.051, 0.055);
     vec3 col = mix(baseObsidian, deepMidnight, smoothstep(-0.65, 0.65, p.y + sin(scrollT * 3.14159 + t * 0.35) * 0.25));
 
     // Rotating anisotropic studio light sweep (like tilting brushed titanium)

@@ -17,10 +17,10 @@ export function SpotlightCard({
   children,
   className = "",
   tilt = false,
-  accentColor = "rgba(56, 189, 248, 0.16)",
+  accentColor = "rgba(0, 163, 151, 0.14)",
   onClick,
   cursorLabel,
-  spotlightRadius = 320,
+  spotlightRadius = 340,
 }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotionPref();

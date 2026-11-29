@@ -29,12 +29,12 @@ export function Footer() {
   return (
     <footer
       id="site-footer"
-      className="relative z-10 overflow-hidden bg-gradient-to-t from-[#020408] via-[#03060C]/65 to-transparent"
+      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-[#07090A]"
     >
       {/* Top ambient accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(50%_100%_at_50%_0%,rgba(56,189,248,0.055),transparent_72%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(50%_100%_at_50%_0%,rgba(0,163,151,0.06),transparent_72%)]"
       />
 
       <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
@@ -42,10 +42,10 @@ export function Footer() {
 
         {/* Manifesto tagline */}
         <div className="mt-10 mb-12 max-w-3xl">
-          <p className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#5A738C] mb-3">
+          <p className="mb-3 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#697571]">
             Enterprise Intelligence · Established 2014
           </p>
-          <p className="text-[clamp(1.4rem,2.4vw,2rem)] font-light leading-[1.12] tracking-[-0.025em] text-white/90">
+          <p className="font-display text-[clamp(1.45rem,2.4vw,2.05rem)] font-medium leading-[1.15] tracking-[-0.025em] text-[#F3F6F5]">
             Connecting people, processes and technology through intelligent SAP and enterprise applications built to scale.
           </p>
         </div>

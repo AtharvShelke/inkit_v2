@@ -28,9 +28,9 @@ export function ClientVoicesSection() {
         <div className="flex flex-col justify-between gap-6 border-b border-[#0B1220]/10 pb-8 sm:flex-row sm:items-end">
           <div>
             <MonoLabel tone="light">06 · CLIENT VOICES</MonoLabel>
-            <h2 className="mt-4 text-[clamp(2rem,3.8vw,3.3rem)] font-light leading-[1.06] tracking-[-0.035em] text-[#0B1220]">
+            <h2 className="type-section mt-4 text-[#0A0D0E]">
               Trusted by enterprise leaders{" "}
-              <span className="font-normal text-[#00A397]">worldwide.</span>
+              <span className="text-[#00A397]">worldwide.</span>
             </h2>
           </div>
 
@@ -127,10 +127,10 @@ export function ClientVoicesSection() {
                     key={item.client}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
-                    className={`group flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-200 ${
+                    className={`group flex items-center justify-between gap-3 rounded-[12px] border px-4 py-3 text-left transition-all duration-200 ${
                       isSelected
-                        ? "border-[#00A397] bg-[#0B1220] text-white shadow-[0_12px_28px_-14px_rgba(11,18,32,0.5)]"
-                        : "border-[#0B1220]/10 bg-white text-[#0B1220] hover:border-[#00A397]/50"
+                        ? "border-[#00A397] bg-[#0A0D0E] text-[#F3F6F5] shadow-[0_12px_28px_-14px_rgba(10,13,14,0.45)]"
+                        : "border-[#0A0D0E]/10 bg-white text-[#0A0D0E] hover:border-[#00A397]/50"
                     }`}
                   >
                     <div className="min-w-0">
@@ -139,7 +139,7 @@ export function ClientVoicesSection() {
                       </p>
                       <p
                         className={`mt-0.5 truncate font-mono text-[9.5px] uppercase tracking-[0.14em] ${
-                          isSelected ? "text-[#5EEAD4]" : "text-[#64748B]"
+                          isSelected ? "text-[#2DD4BF]" : "text-[#697571]"
                         }`}
                       >
                         {item.solutionArea}
@@ -147,7 +147,7 @@ export function ClientVoicesSection() {
                     </div>
                     <span
                       className={`font-mono text-[10px] tabular-nums ${
-                        isSelected ? "text-[#5EEAD4]" : "text-[#94A3B8]"
+                        isSelected ? "text-[#2DD4BF]" : "text-[#697571]"
                       }`}
                     >
                       0{idx + 1}

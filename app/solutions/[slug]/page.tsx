@@ -53,7 +53,7 @@ export default async function SolutionDetailPage({ params }: Props) {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <MonoLabel>{pkg.badge}</MonoLabel>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-300">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00A397]">
               {pkg.timeline}
             </span>
           </div>
@@ -63,9 +63,9 @@ export default async function SolutionDetailPage({ params }: Props) {
             mode="word"
             immediate
             text={pkg.name}
-            className="mt-5 max-w-4xl text-[clamp(2.3rem,5vw,4.35rem)] font-light leading-[1.06] tracking-[-0.03em] text-white"
+            className="type-section mt-5 max-w-4xl text-[#F3F6F5]"
           />
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#C6D8EC]">
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#A0AAA7]">
             {pkg.tagline}
           </p>
 

@@ -4,20 +4,44 @@ import { useSyncExternalStore } from "react";
 
 export const MOTION_TOKENS = {
   durations: {
-    fast: 0.28,
-    base: 0.55,
-    slow: 0.9,
-    cinematic: 1.25,
+    micro: 0.16,
+    fast: 0.22,
+    base: 0.38,
+    slow: 0.65,
+    hero: 0.85,
+    cinematic: 1.15,
   },
   ease: {
     outExpo: [0.16, 1, 0.3, 1] as const,
     inOutCubic: [0.65, 0, 0.35, 1] as const,
     smooth: [0.22, 1, 0.36, 1] as const,
-    appleSpring: { type: "spring" as const, stiffness: 380, damping: 32, mass: 0.85 },
+    swift: [0.2, 0, 0, 1] as const,
+    appleSpring: { type: "spring" as const, stiffness: 420, damping: 34, mass: 0.8 },
   },
   gsapEase: {
     outExpo: "power3.out",
+    outQuart: "power4.out",
     inOut: "power2.inOut",
+  },
+  variants: {
+    curtainReveal: {
+      hidden: { clipPath: "inset(0 0 100% 0)", opacity: 0, y: 12 },
+      visible: {
+        clipPath: "inset(0 0 0% 0)",
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as const },
+      },
+    },
+    staggerContainer: {
+      hidden: {},
+      visible: {
+        transition: {
+          staggerChildren: 0.06,
+          delayChildren: 0.04,
+        },
+      },
+    },
   },
 };
 

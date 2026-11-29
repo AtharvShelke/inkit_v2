@@ -51,12 +51,12 @@ export default function ServicesIndexPage() {
         {/* Soft overhead studio light */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(148,197,255,0.11)_0%,transparent_68%)] blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,163,151,0.1)_0%,transparent_68%)] blur-3xl"
         />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-6 sm:px-10 lg:px-12">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[12.5px] font-medium tracking-[0.02em] text-sky-300/90">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#00A397]">
               Enterprise Capabilities
             </p>
 
@@ -66,10 +66,10 @@ export default function ServicesIndexPage() {
               immediate
               gradientFromWord={4}
               text="SAP, Oracle & Cloud Engineering. Built for Measurable Outcomes."
-              className="mt-3 text-[clamp(2.1rem,4.4vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.035em] text-white"
+              className="font-display mt-3 text-[clamp(2.2rem,4.5vw,4.1rem)] font-medium leading-[1.04] tracking-[-0.035em] text-[#F3F6F5]"
             />
 
-            <p className="mx-auto mt-4 max-w-2xl text-[15.5px] leading-[1.55] tracking-[-0.01em] text-[#9FB1C6] sm:text-[17px]">
+            <p className="mx-auto mt-4 max-w-2xl text-[15.5px] leading-[1.6] tracking-[-0.01em] text-[#A0AAA7] sm:text-[17px]">
               From S/4HANA Cloud and RISE with SAP to Customer Experience,
               SuccessFactors, PeopleSoft CoE, and BTP AI extensions.
             </p>

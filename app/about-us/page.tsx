@@ -24,7 +24,7 @@ export default function AboutUsPage() {
       <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.11)_0%,transparent_68%)] blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,163,151,0.1)_0%,transparent_68%)] blur-3xl"
         />
         <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <MonoLabel>OUR STORY · 2014–2026</MonoLabel>
@@ -34,9 +34,9 @@ export default function AboutUsPage() {
             immediate
             gradientFromWord={3}
             text="Built in Australia. Engineered for Global Enterprise Scale."
-            className="mt-5 max-w-4xl text-[clamp(2.3rem,5vw,4.35rem)] font-light leading-[1.06] tracking-[-0.03em] text-white"
+            className="type-section mt-5 max-w-4xl text-[#F3F6F5]"
           />
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#C6D8EC]">
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#A0AAA7]">
             INK IT Solutions started in Australia in 2014 with a shared vision: to create a human-first consultancy that maximises client performance across SAP, Oracle, Customer Experience, and Human Experience platforms.
           </p>
 

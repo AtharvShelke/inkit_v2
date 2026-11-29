@@ -76,16 +76,12 @@ export function FinalCtaSection() {
   return (
     <section
       data-chapter="9"
-      className="relative flex flex-col justify-center overflow-x-clip border-t border-white/[0.08] bg-[#05080F] py-20 sm:py-24 lg:py-28"
+      className="relative flex flex-col justify-center overflow-x-clip border-t border-white/[0.09] bg-[#07090A] py-20 sm:py-24 lg:py-28"
     >
-      {/* Dramatic cinematic ambient behind the section */}
+      {/* Controlled radial lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-96 bg-[radial-gradient(60%_80%_at_50%_100%,rgba(45,212,191,0.1),transparent_72%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 h-[600px] -translate-y-1/2 bg-[radial-gradient(50%_60%_at_50%_50%,rgba(56,189,248,0.07),transparent_75%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-96 bg-[radial-gradient(60%_80%_at_50%_100%,rgba(0,163,151,0.09),transparent_72%)]"
       />
 
       <div
@@ -93,25 +89,25 @@ export function FinalCtaSection() {
         className="relative z-10 mx-auto w-full max-w-[1380px] px-5 will-change-transform sm:px-8 lg:px-12"
       >
         <SpotlightCard
-          accentColor="rgba(56, 189, 248, 0.14)"
-          className="mx-auto max-w-[1180px] rounded-3xl border-white/[0.1] bg-[#060B15]/80 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_40px_90px_-36px_rgba(0,0,0,0.9),0_0_60px_-20px_rgba(56,189,248,0.08)] sm:p-10 lg:px-12 lg:py-12"
+          accentColor="rgba(0, 163, 151, 0.14)"
+          className="mx-auto max-w-[1180px] rounded-[20px] border-white/[0.1] bg-[#0A0D0E] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_40px_90px_-36px_rgba(0,0,0,0.9)] sm:p-10 lg:px-12 lg:py-12"
         >
           {/* Ambient top glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(56,189,248,0.1),transparent_75%)]"
+            className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(0,163,151,0.09),transparent_75%)]"
           />
 
-          {/* Dot grid texture */}
+          {/* Subtle architectural grid */}
           <div
             aria-hidden="true"
-            className="dot-grid pointer-events-none absolute inset-0 rounded-3xl opacity-40"
+            className="arch-grid pointer-events-none absolute inset-0 rounded-[20px] opacity-60"
           />
 
           <div className="relative text-center">
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               <MonoLabel>START YOUR TRANSFORMATION</MonoLabel>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-300/20 bg-teal-400/[0.07] px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-teal-200">
+              <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#00A397]/25 bg-[#00A397]/[0.08] px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#2DD4BF]">
                 <span className="live-dot" />
                 Direct Architect Access
               </span>
@@ -122,10 +118,10 @@ export function FinalCtaSection() {
               mode="word"
               gradientFromWord={4}
               text="Let’s shape what’s next for your enterprise."
-              className="mx-auto mt-4 max-w-3xl text-[clamp(1.9rem,4.1vw,3.65rem)] font-light leading-[1.06] tracking-[-0.032em] text-white"
+              className="type-section mx-auto mt-4 max-w-3xl text-[#F3F6F5]"
             />
 
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#B8CCE2] sm:text-[15.5px] sm:font-light">
+            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#A0AAA7] sm:text-[16px]">
               Speak directly with our SAP, SuccessFactors, CX, PeopleSoft, and BTP architects across Melbourne, Adelaide, Kuala Lumpur, Dubai, Riyadh, India, and the US.
             </p>
 
@@ -149,15 +145,15 @@ export function FinalCtaSection() {
                 return (
                   <div
                     key={pillar.label}
-                    className="group rounded-xl border border-white/[0.07] bg-white/[0.025] px-4 py-3.5 text-left transition-all duration-300 hover:border-white/[0.14] hover:bg-white/[0.04]"
+                    className="group rounded-[12px] border border-white/[0.08] bg-[#101516] px-4 py-3.5 text-left transition-all duration-200 hover:border-white/[0.15] hover:bg-[#151B1C]"
                   >
                     <div className="flex items-center gap-2">
-                      <Icon className={`h-3.5 w-3.5 ${pillar.accent}`} />
-                      <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#849FBE]">
+                      <Icon className="h-3.5 w-3.5 text-[#00A397]" />
+                      <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#697571]">
                         {pillar.label}
                       </span>
                     </div>
-                    <p className="mt-2 text-[13px] font-normal leading-snug text-[#E6F2FC]">
+                    <p className="mt-2 text-[13px] font-normal leading-snug text-[#F3F6F5]">
                       {pillar.value}
                     </p>
                   </div>
@@ -168,7 +164,7 @@ export function FinalCtaSection() {
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
               {REGIONAL_HUBS.map((hub, i) => (
                 <span key={hub} className="inline-flex items-center gap-2">
-                  <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#7891AD] transition-colors hover:border-sky-300/30 hover:text-sky-200">
+                  <span className="rounded-[6px] border border-white/[0.08] bg-[#101516] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#A0AAA7] transition-colors hover:border-[#00A397]/40 hover:text-[#F3F6F5]">
                     {hub}
                   </span>
                   {i < REGIONAL_HUBS.length - 1 && (

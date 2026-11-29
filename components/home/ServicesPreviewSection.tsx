@@ -148,20 +148,24 @@ export function ServicesPreviewSection() {
   return (
     <section
       data-chapter="3"
-      className="light-stone relative overflow-x-clip border-t border-[#0B1220]/10 py-20 sm:py-24 lg:py-28"
+      className="relative overflow-x-clip border-t border-white/[0.09] bg-[#101516] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(50%_100%_at_80%_0%,rgba(0,163,151,0.06),transparent_70%)]"
+      />
+      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[#0B1220]/10 pb-10 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/[0.09] pb-10 sm:flex-row sm:items-end">
           <div>
-            <MonoLabel tone="light">02 · WHAT WE DO</MonoLabel>
-            <h2 className="mt-4 max-w-2xl text-[clamp(2.1rem,4vw,3.6rem)] font-light leading-[1.06] tracking-[-0.035em] text-[#0B1220]">
+            <MonoLabel>02 · WHAT WE DO</MonoLabel>
+            <h2 className="type-section mt-4 max-w-2xl text-[#F3F6F5]">
               Five enterprise practices engineered as{" "}
-              <span className="font-normal text-[#00A397]">one connected core.</span>
+              <span className="text-[#00A397]">one connected core.</span>
             </h2>
           </div>
 
-          <MagneticButton variant="dark" href="/services" cursorLabel="ALL">
+          <MagneticButton variant="primary" href="/services" cursorLabel="ALL">
             Explore All 32 Services
             <ArrowUpRight className="h-3.5 w-3.5" />
           </MagneticButton>
@@ -170,7 +174,7 @@ export function ServicesPreviewSection() {
         {/* Interactive Split-Screen Capability Explorer */}
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left: Interactive Capability Index */}
-          <div className="flex flex-col divide-y divide-[#0B1220]/10 border-b border-[#0B1220]/10 lg:col-span-5">
+          <div className="flex flex-col divide-y divide-white/[0.08] border-b border-white/[0.08] lg:col-span-5">
             {CAPABILITY_PILLARS.map((pillar) => {
               const isSelected = pillar.id === activeItem.id;
               return (
@@ -180,38 +184,38 @@ export function ServicesPreviewSection() {
                   onClick={() => setActiveId(pillar.id)}
                   onMouseEnter={() => setActiveId(pillar.id)}
                   data-cursor="VIEW"
-                  className={`group relative flex w-full items-start gap-4 py-5 text-left transition-colors duration-200 ${
-                    isSelected ? "opacity-100" : "opacity-65 hover:opacity-95"
+                  className={`group relative flex w-full items-start gap-4 py-5 text-left transition-opacity duration-200 ${
+                    isSelected ? "opacity-100" : "opacity-60 hover:opacity-95"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="whatwedo-active-bar"
                       transition={MOTION_TOKENS.ease.appleSpring}
-                      className="absolute bottom-0 left-0 top-0 w-[3px] rounded-full"
+                      className="absolute bottom-0 left-0 top-0 w-[2px]"
                       style={{ backgroundColor: pillar.accent }}
                     />
                   )}
                   <span
                     className="pl-3 font-mono text-[11px] font-medium tracking-[0.18em] tabular-nums"
-                    style={{ color: isSelected ? pillar.accent : "#64748B" }}
+                    style={{ color: isSelected ? pillar.accent : "#697571" }}
                   >
                     {pillar.index}
                   </span>
                   <div className="flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-[17px] font-medium tracking-[-0.015em] text-[#0B1220] sm:text-[18.5px]">
+                      <h3 className="font-display text-[17.5px] font-medium tracking-[-0.015em] text-[#F3F6F5] sm:text-[19px]">
                         {pillar.title}
                       </h3>
                       <ArrowUpRight
                         className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
                           isSelected
-                            ? "translate-x-0.5 -translate-y-0.5 text-[#0B1220]"
-                            : "text-[#64748B] opacity-0 group-hover:opacity-100"
+                            ? "translate-x-0.5 -translate-y-0.5 text-[#00A397]"
+                            : "text-[#697571] opacity-0 group-hover:opacity-100"
                         }`}
                       />
                     </div>
-                    <p className="mt-1 text-[13.5px] leading-relaxed text-[#475569]">
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-[#A0AAA7]">
                       {pillar.headline}
                     </p>
                   </div>
@@ -229,35 +233,32 @@ export function ServicesPreviewSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: MOTION_TOKENS.ease.smooth }}
-                className="editorial-card-light flex h-full flex-col justify-between rounded-3xl p-7 sm:p-10"
+                className="flex h-full flex-col justify-between rounded-[18px] border border-white/[0.09] bg-[#0A0D0E] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-10"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span
-                      className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em]"
-                      style={{
-                        backgroundColor: `${activeItem.accent}14`,
-                        color: activeItem.accent,
-                      }}
+                      className="inline-flex items-center gap-2 rounded-[6px] border border-white/[0.08] bg-[#151B1C] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em]"
+                      style={{ color: activeItem.accent }}
                     >
                       <Layers className="h-3 w-3" />
                       Practice {activeItem.index}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#64748B]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#697571]">
                       {activeItem.products.length} Core Platforms
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-[clamp(1.5rem,2.4vw,2.15rem)] font-light leading-[1.18] tracking-[-0.025em] text-[#0B1220]">
+                  <h3 className="type-subsection mt-5 text-[#F3F6F5]">
                     {activeItem.headline}
                   </h3>
-                  <p className="mt-4 text-[15px] leading-[1.7] text-[#475569]">
+                  <p className="mt-4 text-[15px] leading-[1.7] text-[#A0AAA7]">
                     {activeItem.description}
                   </p>
 
-                  {/* Platform Stack Pills */}
+                  {/* Platform Stack Chips */}
                   <div className="mt-7">
-                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#64748B]">
+                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#697571]">
                       Platforms &amp; Accelerators
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -266,25 +267,25 @@ export function ServicesPreviewSection() {
                           key={prod.slug}
                           href={`/services/${prod.slug}`}
                           data-cursor="OPEN"
-                          className="group inline-flex items-center gap-1.5 rounded-full border border-[#0B1220]/12 bg-[#FCFBF9] px-3.5 py-1.5 text-[12.5px] font-medium text-[#0B1220] transition-all duration-200 hover:border-[#00A397] hover:bg-white hover:text-[#00A397]"
+                          className="group inline-flex items-center gap-1.5 rounded-[8px] border border-white/[0.09] bg-[#151B1C] px-3.5 py-1.5 text-[12.5px] font-medium text-[#F3F6F5] transition-all duration-200 hover:border-[#00A397]/55 hover:bg-[#1A2223] hover:text-[#2DD4BF]"
                         >
                           <span>{prod.label}</span>
-                          <ArrowUpRight className="h-3 w-3 text-[#64748B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#00A397]" />
+                          <ArrowUpRight className="h-3 w-3 text-[#697571] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#00A397]" />
                         </Link>
                       ))}
                     </div>
                   </div>
 
                   {/* Verified Outcomes */}
-                  <div className="mt-7 border-t border-[#0B1220]/8 pt-6">
-                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#64748B]">
+                  <div className="mt-7 border-t border-white/[0.08] pt-6">
+                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#697571]">
                       Enterprise Outcomes
                     </p>
                     <ul className="space-y-2.5">
                       {activeItem.benefits.map((b) => (
                         <li
                           key={b}
-                          className="flex items-start gap-2.5 text-[14px] text-[#1E293B]"
+                          className="flex items-start gap-2.5 text-[14px] text-[#A0AAA7]"
                         >
                           <CheckCircle2
                             className="mt-0.5 h-4 w-4 shrink-0"
@@ -302,17 +303,17 @@ export function ServicesPreviewSection() {
                   <Link
                     href={`/case-study/${activeItem.caseStudy.slug}`}
                     data-cursor="READ"
-                    className="group mt-8 flex items-center justify-between gap-4 rounded-2xl border border-[#0B1220]/10 bg-[#FCFBF9] p-4 transition-all duration-200 hover:border-[#00A397]/50 hover:bg-white"
+                    className="group mt-8 flex items-center justify-between gap-4 rounded-[12px] border border-white/[0.09] bg-[#101516] p-4 transition-all duration-200 hover:border-[#00A397]/45 hover:bg-[#151B1C]"
                   >
                     <div>
                       <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#00A397]">
                         Featured Client Proof
                       </p>
-                      <p className="mt-1 text-[14px] font-medium text-[#0B1220]">
+                      <p className="mt-1 text-[14px] font-medium text-[#F3F6F5]">
                         {activeItem.caseStudy.title}
                       </p>
                     </div>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B1220] text-white transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#00A397]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-white/[0.1] bg-[#151B1C] text-[#F3F6F5] transition-colors duration-200 group-hover:border-[#00A397] group-hover:bg-[#00A397] group-hover:text-white">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </Link>

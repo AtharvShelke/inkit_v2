@@ -44,52 +44,58 @@ export default async function InsightArticlePage({ params }: Props) {
   };
 
   return (
-    <main className="relative z-10 pt-32 pb-24 sm:pt-40">
+    <main className="relative z-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
-      <article className="mx-auto max-w-3xl px-5 sm:px-8">
-        <Link
-          href="/insights"
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8EA7C4] transition-colors hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All Insights
-        </Link>
+      <section className="pt-32 pb-16 sm:pt-40 sm:pb-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <Link
+            href="/insights"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8EA7C4] transition-colors hover:text-white"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All Insights
+          </Link>
 
-        <div className="mt-6 flex items-center gap-3">
-          <MonoLabel>{blog.category}</MonoLabel>
-          <span className="font-mono text-[11px] text-[#7D97B8]">
-            {blog.publishedDate}
-          </span>
-        </div>
-
-        <h1 className="headline-gradient mt-4 text-[clamp(2rem,4.5vw,3.5rem)] font-light leading-[1.08] tracking-[-0.025em]">
-          {blog.title}
-        </h1>
-
-        <div className="mt-10 space-y-5 border-t border-white/10 pt-8 text-base leading-[1.8] text-[#C4D5E8]">
-          {blog.contentParagraphs.length > 0 ? (
-            blog.contentParagraphs.map((para, i) => <p key={i}>{para}</p>)
-          ) : (
-            <p>{blog.excerpt}</p>
-          )}
-        </div>
-
-        <div className="titanium-surface mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl p-7 sm:flex-row sm:items-center">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
-              DISCUSS THIS TOPIC
-            </p>
-            <h2 className="mt-1 text-xl font-light text-white">
-              Speak with an INK IT Specialist
-            </h2>
+          <div className="mt-6 flex items-center gap-3">
+            <MonoLabel>{blog.category}</MonoLabel>
+            <span className="font-mono text-[11px] text-[#7D97B8]">
+              {blog.publishedDate}
+            </span>
           </div>
-          <MagneticButton variant="primary" href="/enquiry" cursorLabel="TALK">
-            Start a Conversation
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </MagneticButton>
+
+          <h1 className="headline-gradient mt-4 text-[clamp(2rem,4.5vw,3.5rem)] font-light leading-[1.08] tracking-[-0.025em]">
+            {blog.title}
+          </h1>
+        </div>
+      </section>
+
+      <article className="light-canvas border-t border-[#0B1220]/10 py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <div className="space-y-6 text-[16.5px] leading-[1.82] text-[#1E293B]">
+            {blog.contentParagraphs.length > 0 ? (
+              blog.contentParagraphs.map((para, i) => <p key={i}>{para}</p>)
+            ) : (
+              <p>{blog.excerpt}</p>
+            )}
+          </div>
+
+          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#0B1220]/12 bg-[#060B15] p-7 text-white sm:flex-row sm:items-center sm:p-9">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5EEAD4]">
+                DISCUSS THIS TOPIC
+              </p>
+              <h2 className="mt-1 text-xl font-light text-white">
+                Speak with an INK IT Specialist
+              </h2>
+            </div>
+            <MagneticButton variant="teal" href="/enquiry" cursorLabel="TALK">
+              Start a Conversation
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </MagneticButton>
+          </div>
         </div>
       </article>
     </main>

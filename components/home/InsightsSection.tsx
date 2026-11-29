@@ -27,9 +27,9 @@ export function InsightsSection() {
                 {String(pressReleases.length + blogs.length).padStart(2, "0")} Published
               </span>
             </div>
-            <h2 className="mt-4 text-[clamp(2rem,3.8vw,3.3rem)] font-light leading-[1.06] tracking-[-0.035em] text-[#0B1220]">
+            <h2 className="type-section mt-4 text-[#0A0D0E]">
               Milestones, awards &amp;{" "}
-              <span className="font-normal text-[#00A397]">engineering notes.</span>
+              <span className="text-[#00A397]">engineering notes.</span>
             </h2>
           </div>
 

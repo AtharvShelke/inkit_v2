@@ -26,13 +26,13 @@ function CssAtmosphericFallback() {
     <div
       ref={backdropRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030508]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#07090A]"
     >
       <div
         className="absolute inset-0 transition-opacity duration-700"
         style={{
           background:
-            "radial-gradient(68% 55% at 68% 26%, rgba(56, 189, 248, 0.14) 0%, transparent 65%), radial-gradient(58% 48% at 24% 18%, rgba(45, 212, 191, 0.10) 0%, transparent 65%), radial-gradient(92% 45% at 50% 100%, rgba(167, 243, 208, 0.14) 0%, rgba(15, 45, 92, 0.08) 45%, transparent 75%)",
+            "radial-gradient(65% 50% at 72% 24%, rgba(0, 163, 151, 0.11) 0%, transparent 65%), radial-gradient(52% 45% at 22% 18%, rgba(25, 118, 210, 0.06) 0%, transparent 65%), radial-gradient(85% 42% at 50% 100%, rgba(0, 163, 151, 0.08) 0%, transparent 72%)",
         }}
       />
     </div>
@@ -57,7 +57,7 @@ export function PersistentEnvironment() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030508]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#07090A]"
     >
       <Canvas
         dpr={gpuTier === "high" ? [1, 1.5] : 1}

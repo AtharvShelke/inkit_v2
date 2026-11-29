@@ -24,8 +24,8 @@ const DEMO_TASKS: DemoTask[] = [
     id: "SF-H2R",
     title: "Slow 12–18 Mo HR Rollouts",
     tag: "HR Imprint",
-    accent: "#38BDF8",
-    pillClass: "text-sky-200 border-sky-300/20 bg-sky-400/[0.09]",
+    accent: "#00A397",
+    pillClass: "text-teal-200 border-teal-300/25 bg-teal-400/[0.1]",
     command: "apply --fix hr-imprint · 14-Wk Go-Live",
     steps: [
       "Fit-to-standard H2R mapping",
@@ -132,7 +132,7 @@ function AppleStatusGlyph({
             cy="9"
             r="6.5"
             fill="none"
-            stroke="#38BDF8"
+            stroke="#00A397"
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeDasharray="40.84"
@@ -149,7 +149,7 @@ function AppleStatusGlyph({
             style={{ transformOrigin: "9px 9px" }}
           />
         </svg>
-        <span className="absolute h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_8px_#38bdf8]" />
+        <span className="absolute h-1.5 w-1.5 rounded-full bg-[#00A397]" />
       </span>
     );
   }
@@ -203,19 +203,19 @@ export function HeroLinearDemo() {
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full overflow-hidden rounded-[22px] border border-white/[0.13] bg-gradient-to-b from-[#0E1522]/85 via-[#090E18]/88 to-[#060910]/92 shadow-[0_28px_70px_-22px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.18),inset_0_0_0_0.5px_rgba(255,255,255,0.05)] backdrop-blur-2xl saturate-[160%]"
+      className="relative w-full overflow-hidden rounded-[16px] border border-white/[0.1] bg-[#0A0D0E] shadow-[0_28px_70px_-22px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.08)]"
       aria-label="Live interactive enterprise automation demo"
     >
-      {/* Top Apple-style specular rim */}
+      {/* Top specular rim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-6 top-0 z-10 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        className="pointer-events-none absolute inset-x-6 top-0 z-10 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent"
       />
 
       {/* Ambient radial light tuned to active task */}
       <motion.div
         aria-hidden="true"
-        animate={{ opacity: isDone ? 0.16 : 0.11 }}
+        animate={{ opacity: isDone ? 0.14 : 0.08 }}
         transition={{ duration: 0.6, ease: MOTION_TOKENS.ease.smooth }}
         className="pointer-events-none absolute -top-16 right-0 z-0 h-44 w-44 rounded-full blur-3xl"
         style={{ backgroundColor: activeTask.accent }}
@@ -230,9 +230,9 @@ export function HeroLinearDemo() {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="-0.5 -0.5 46.5 44.5"
           fill="none"
-          className="h-56 w-56 translate-x-10 translate-y-2 opacity-[0.075] [mask-image:radial-gradient(circle_at_center,black_34%,transparent_76%)]"
+          className="h-56 w-56 translate-x-10 translate-y-2 opacity-[0.055] [mask-image:radial-gradient(circle_at_center,black_34%,transparent_76%)]"
         >
-          <g fill="#38BDF8">
+          <g fill="#00A397">
             <path d="M23.87,0.25c0.47,0.17,0.94,0.32,1.38,0.57c0.66,0.38,1.17,0.89,1.53,1.56c0.04,0.08,0.07,0.16,0.12,0.27c-2.36-0.4-4.68-0.35-7.03,0.15c0.17-0.49,0.43-0.87,0.77-1.2c0.74-0.72,1.65-1.1,2.65-1.31c0.07-0.01,0.14-0.03,0.21-0.05C23.61,0.25,23.74,0.25,23.87,0.25z" />
             <path d="M8.15,28.47c-0.51-1.02-1.02-2.03-1.52-3.04c-0.22-0.44-0.23-0.44,0.1-0.78c1.15-1.2,2.22-2.47,3.17-3.83c0.7-1,1.27-2.07,1.86-3.13c0.58-1.04,1.26-2,2.06-2.87c1.67-1.82,3.7-3.07,6-3.92c1.01-0.37,2.04-0.65,3.12-0.71c0.43-0.02,0.84,0.04,1.23,0.23c0.44,0.22,0.71,0.8,0.63,1.36c-0.12,0.85-0.59,1.21-1.46,1.1c-0.92-0.11-1.83-0.22-2.75,0.02c-1.49,0.4-2.77,1.13-3.78,2.31c-0.03,0.04-0.06,0.07-0.09,0.11c-0.05,0.07-0.1,0.15-0.03,0.24c0.06,0.09,0.15,0.1,0.26,0.07c0.57-0.15,1.13-0.34,1.68-0.53c1.61-0.55,3.25-0.98,4.96-1.09c2.08-0.13,4.04,0.32,5.91,1.2c1.68,0.79,3.17,1.87,4.55,3.1c1.94,1.74,3.59,3.73,5.13,5.82c0.13,0.17,0.15,0.33,0.06,0.53c-0.5,1.11-0.99,2.21-1.49,3.32c-0.02,0.06-0.04,0.13-0.14,0.15c-0.17-0.43-0.32-0.87-0.51-1.29c-0.86-1.95-1.97-3.73-3.42-5.3c-2.41-2.61-5.36-4.13-8.91-4.5c-1.96-0.2-3.88-0.03-5.76,0.58c-1.52,0.49-2.84,1.33-4.06,2.35c-1.95,1.64-3.66,3.5-5.08,5.62c-0.55,0.83-1.07,1.67-1.52,2.56C8.31,28.26,8.28,28.38,8.15,28.47z" />
             <path d="M4.57,20.18c-0.23-0.87-0.46-1.72-0.69-2.56c-0.04-0.14,0-0.21,0.14-0.27c1.69-0.78,3.19-1.84,4.49-3.17c0.41-0.42,0.77-0.88,1.12-1.36c0.88-1.23,2.04-2.14,3.31-2.94c2.51-1.57,5.2-2.67,8.1-3.3c1.39-0.3,2.8-0.51,4.23-0.45c1.75,0.07,3.44,0.45,5.08,1.08c2.57,0.99,4.86,2.44,6.98,4.19c1.07,0.88,2.09,1.82,3.05,2.81c0.55,0.57,1.08,1.16,1.59,1.77c0.14,0.17,0.18,0.33,0.11,0.55c-0.27,0.91-0.53,1.83-0.79,2.74c-0.02,0.06,0,0.17-0.09,0.17c-0.08,0-0.09-0.09-0.13-0.15c-1.06-1.87-2.36-3.56-3.93-5.03c-2.26-2.11-4.88-3.58-7.8-4.53c-1.29-0.42-2.61-0.67-3.97-0.78c-2.68-0.21-5.25,0.27-7.75,1.22c-0.99,0.38-1.98,0.75-2.88,1.32c-0.72,0.45-1.35,1.02-1.8,1.75c-0.8,1.3-1.88,2.27-3.28,2.88c-0.78,0.34-1.42,0.87-2.08,1.38c-0.95,0.73-1.85,1.5-2.68,2.36C4.8,19.93,4.7,20.05,4.57,20.18z" />
@@ -253,54 +253,59 @@ export function HeroLinearDemo() {
         </svg>
       </div>
 
-      {/* Apple-style Window Header */}
-      <div className="relative z-10 flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5">
-        <div className="flex items-center gap-2">
+      {/* Linear-style System Header */}
+      <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] bg-[#101516] px-4 py-2.5">
+        <div className="flex items-center gap-2.5">
           <span className="relative flex h-2 w-2">
             {!effectivelyPaused && (
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-55" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00A397] opacity-55" />
             )}
             <span
               className={`relative inline-flex h-2 w-2 rounded-full transition-colors duration-300 ${
-                effectivelyPaused ? "bg-amber-300/85" : "bg-emerald-400"
+                effectivelyPaused ? "bg-amber-400" : "bg-[#00A397]"
               }`}
             />
           </span>
-          <span className="text-[11px] font-medium tracking-[0.02em] text-white/90">
+          <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#F3F6F5]">
             INK.OS
           </span>
-          <span className="rounded-full border border-white/[0.08] bg-white/[0.05] px-2 py-0.5 text-[9.5px] font-medium tracking-[0.04em] text-[#A4BCD8]">
+          <span className="rounded-[5px] border border-white/[0.08] bg-[#151B1C] px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#A0AAA7]">
             {effectivelyPaused ? "Paused" : "Live"}
+          </span>
+          <span className="hidden font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#697571] sm:inline-block">
+            S/4HANA · BTP · SF
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5">
-         
+        <div className="flex items-center gap-2">
+          <span className="hidden font-mono text-[9.5px] tabular-nums text-[#697571] sm:inline-block">
+            SLA 99.98%
+          </span>
           <motion.button
             type="button"
             whileTap={reducedMotion ? undefined : { scale: 0.9 }}
             onClick={() => setIsPaused((p) => !p)}
             aria-label={isPaused ? "Resume live demo" : "Pause live demo"}
             data-cursor="CLICK"
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.09] bg-white/[0.04] text-[#A4BCD8] transition-colors hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] border border-white/[0.09] bg-[#151B1C] text-[#A0AAA7] transition-colors hover:border-[#00A397]/50 hover:text-[#F3F6F5]"
           >
             {isPaused ? <Play className="h-2.5 w-2.5" /> : <Pause className="h-2.5 w-2.5" />}
           </motion.button>
         </div>
       </div>
 
-      {/* Spotlight-style Command Strip */}
-      <div className="relative z-10 flex items-center justify-between gap-2.5 border-b border-white/[0.06] bg-white/[0.025] px-4 py-2">
+      {/* Command Strip */}
+      <div className="relative z-10 flex items-center justify-between gap-2.5 border-b border-white/[0.07] bg-[#0A0D0E] px-4 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#00A397]" />
           <AnimatePresence mode="wait">
             <motion.span
               key={activeTask.id}
-              initial={reducedMotion ? false : { opacity: 0, y: 5, filter: "blur(3px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -5, filter: "blur(3px)" }}
-              transition={{ duration: 0.26, ease: MOTION_TOKENS.ease.smooth }}
-              className="truncate font-mono text-[10.5px] tracking-[-0.01em] text-[#E3EDF9]"
+              initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: MOTION_TOKENS.ease.smooth }}
+              className="truncate font-mono text-[10.5px] tracking-[-0.01em] text-[#F3F6F5]"
             >
               {activeTask.command}
             </motion.span>
@@ -309,17 +314,17 @@ export function HeroLinearDemo() {
         <motion.span
           layout
           transition={MOTION_TOKENS.ease.appleSpring}
-          className={`shrink-0 rounded-full px-2.5 py-0.5 text-[9.5px] font-medium tracking-[0.02em] transition-colors duration-300 ${
+          className={`shrink-0 rounded-[5px] px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] transition-colors duration-200 ${
             isDone
-              ? "bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-400/25"
-              : "bg-sky-400/15 text-sky-200 ring-1 ring-sky-400/25"
+              ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30"
+              : "bg-[#00A397]/15 text-[#2DD4BF] ring-1 ring-[#00A397]/30"
           }`}
         >
-          {isDone ? "Resolved" : "Applying Fix"}
+          {isDone ? "Resolved" : "Executing"}
         </motion.span>
       </div>
 
-      {/* Expandable Apple-style Process List */}
+      {/* Process List */}
       <div className="relative z-10 space-y-1 p-2.5">
         {DEMO_TASKS.map((task, idx) => {
           const isActive = idx === activeIndex;
@@ -332,30 +337,30 @@ export function HeroLinearDemo() {
               : "queued";
 
           return (
-            <div key={task.id} className="relative rounded-xl">
+            <div key={task.id} className="relative rounded-[10px]">
               {isActive && (
                 <motion.div
                   layoutId="apple-demo-active-pill"
                   transition={MOTION_TOKENS.ease.appleSpring}
-                  className="pointer-events-none absolute inset-0 rounded-xl border border-white/[0.13] bg-gradient-to-b from-white/[0.085] to-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_20px_-10px_rgba(0,0,0,0.6)]"
+                  className="pointer-events-none absolute inset-0 rounded-[10px] border border-white/[0.1] bg-[#151B1C] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                 />
               )}
 
               <motion.button
                 type="button"
-                whileTap={reducedMotion ? undefined : { scale: 0.985 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.99 }}
                 onClick={() => handleSelectRow(idx)}
                 data-cursor="OPEN"
-                className="relative z-10 flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left transition-colors hover:bg-white/[0.03]"
+                className="relative z-10 flex w-full items-center justify-between gap-2.5 rounded-[10px] px-3 py-2 text-left transition-colors hover:bg-white/[0.025]"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <AppleStatusGlyph status={status} reducedMotion={reducedMotion} />
-                  <span className="shrink-0 font-mono text-[9.5px] tabular-nums tracking-[0.04em] text-[#7E98B7]">
+                  <span className="shrink-0 font-mono text-[9.5px] tabular-nums tracking-[0.04em] text-[#697571]">
                     {task.id}
                   </span>
                   <span
-                    className={`truncate text-[12.5px] tracking-[-0.015em] transition-colors duration-200 ${
-                      isActive ? "font-medium text-white" : "font-normal text-[#C6D6E9]"
+                    className={`truncate text-[12.5px] tracking-[-0.01em] transition-colors duration-200 ${
+                      isActive ? "font-medium text-[#F3F6F5]" : "font-normal text-[#A0AAA7]"
                     }`}
                   >
                     {task.title}
@@ -364,24 +369,24 @@ export function HeroLinearDemo() {
 
                 <div className="flex shrink-0 items-center gap-2">
                   <span
-                    className={`hidden rounded-full border px-2 py-0.5 text-[9.5px] font-medium tracking-[0.01em] sm:inline-block ${task.pillClass}`}
+                    className={`hidden rounded-[5px] border px-2 py-0.5 font-mono text-[9.5px] font-medium tracking-[0.02em] sm:inline-block ${task.pillClass}`}
                   >
                     {task.tag}
                   </span>
-                  <span className="w-9 text-right font-mono text-[10px] tabular-nums text-[#96B0CE]">
+                  <span className="w-9 text-right font-mono text-[10px] tabular-nums text-[#A0AAA7]">
                     {status === "done" ? task.metric : "···"}
                   </span>
                 </div>
               </motion.button>
 
-              {/* Expanded Live Process Drawer for the Active Business Problem */}
+              {/* Expanded Live Process Drawer */}
               <AnimatePresence initial={false}>
                 {isActive && (
                   <motion.div
                     initial={reducedMotion ? false : { height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={reducedMotion ? undefined : { height: 0, opacity: 0 }}
-                    transition={{ duration: 0.28, ease: MOTION_TOKENS.ease.smooth }}
+                    transition={{ duration: 0.26, ease: MOTION_TOKENS.ease.smooth }}
                     className="relative z-10 overflow-hidden"
                   >
                     <div className="space-y-1.5 px-3 pb-2.5 pt-0.5 pl-[38px]">
@@ -403,19 +408,19 @@ export function HeroLinearDemo() {
                               <span
                                 className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-300 ${
                                   stepState === "done"
-                                    ? "bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]"
+                                    ? "bg-emerald-400"
                                     : stepState === "running"
-                                      ? "animate-pulse bg-sky-300 shadow-[0_0_6px_rgba(56,189,248,0.7)]"
+                                      ? "animate-pulse bg-[#00A397]"
                                       : "bg-white/20"
                                 }`}
                               />
                               <span
                                 className={`truncate tracking-[-0.01em] transition-colors duration-200 ${
                                   stepState === "queued"
-                                    ? "text-[#7A94B3]"
+                                    ? "text-[#697571]"
                                     : stepState === "running"
-                                      ? "font-medium text-white"
-                                      : "text-[#C5D8EE]"
+                                      ? "font-medium text-[#F3F6F5]"
+                                      : "text-[#A0AAA7]"
                                 }`}
                               >
                                 {stepLabel}
@@ -424,10 +429,10 @@ export function HeroLinearDemo() {
                             <span
                               className={`shrink-0 font-mono text-[9px] uppercase tracking-[0.08em] ${
                                 stepState === "done"
-                                  ? "text-emerald-300/90"
+                                  ? "text-emerald-400"
                                   : stepState === "running"
-                                    ? "text-sky-300"
-                                    : "text-[#637C99]"
+                                    ? "text-[#00A397]"
+                                    : "text-[#697571]"
                               }`}
                             >
                               {stepState === "done"
@@ -448,8 +453,8 @@ export function HeroLinearDemo() {
         })}
       </div>
 
-      {/* Frosted Telemetry Footer */}
-      <div className="relative z-10 border-t border-white/[0.07] bg-black/25 px-4 py-2.5">
+      {/* Telemetry Footer */}
+      <div className="relative z-10 border-t border-white/[0.08] bg-[#101516] px-4 py-2.5">
         <div className="flex items-center justify-between gap-2">
           <AnimatePresence mode="wait">
             <motion.p
@@ -457,9 +462,9 @@ export function HeroLinearDemo() {
               initial={reducedMotion ? false : { opacity: 0, y: 3 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reducedMotion ? undefined : { opacity: 0, y: -3 }}
-              transition={{ duration: 0.22, ease: MOTION_TOKENS.ease.smooth }}
-              className={`truncate text-[11px] tracking-[-0.01em] ${
-                isDone ? "font-medium text-emerald-200" : "text-[#A8C0DC]"
+              transition={{ duration: 0.2, ease: MOTION_TOKENS.ease.smooth }}
+              className={`truncate font-mono text-[10.5px] tracking-[-0.01em] ${
+                isDone ? "font-medium text-emerald-300" : "text-[#A0AAA7]"
               }`}
             >
               {isDone
@@ -467,25 +472,25 @@ export function HeroLinearDemo() {
                 : `Step ${stepProgress + 1}/3 · ${activeTask.steps[stepProgress]}`}
             </motion.p>
           </AnimatePresence>
-          <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#7590AF]">
+          <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#697571]">
             {activeIndex + 1}/{DEMO_TASKS.length} · {progressPercent}%
           </span>
         </div>
 
-        {/* Continuous Apple-style progress bar */}
-        <div className="mt-2 h-[2.5px] w-full overflow-hidden rounded-full bg-white/[0.08]">
+        {/* Continuous progress bar */}
+        <div className="mt-2 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.08]">
           <motion.div
             key={activeTask.id}
             initial={reducedMotion ? false : { width: "0%" }}
             animate={{ width: `${progressPercent}%` }}
             transition={{
-              duration: reducedMotion ? 0 : 0.45,
+              duration: reducedMotion ? 0 : 0.4,
               ease: MOTION_TOKENS.ease.smooth,
             }}
             className={`h-full rounded-full transition-colors duration-300 ${
               isDone
-                ? "bg-gradient-to-r from-sky-300 via-cyan-300 to-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.45)]"
-                : "bg-gradient-to-r from-sky-400 to-cyan-300 shadow-[0_0_8px_rgba(56,189,248,0.4)]"
+                ? "bg-emerald-400"
+                : "bg-[#00A397]"
             }`}
           />
         </div>

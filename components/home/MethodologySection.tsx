@@ -84,11 +84,11 @@ export function MethodologySection() {
   return (
     <section
       data-chapter="7"
-      className="relative overflow-x-clip border-t border-white/[0.08] bg-[#05080F] py-20 sm:py-24 lg:py-28"
+      className="relative overflow-x-clip border-t border-white/[0.09] bg-[#07090A] py-20 sm:py-24 lg:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(0,163,151,0.12),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(0,163,151,0.08),transparent_70%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
@@ -96,14 +96,14 @@ export function MethodologySection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <MonoLabel>07 · DELIVERY METHODOLOGY</MonoLabel>
-            <h2 className="mt-4 max-w-2xl text-[clamp(2.1rem,4vw,3.5rem)] font-light leading-[1.06] tracking-[-0.035em] text-white">
+            <h2 className="type-section mt-4 max-w-2xl text-[#F3F6F5]">
               Seven disciplined stages from{" "}
-              <span className="font-normal text-[#5EEAD4]">discovery to scale.</span>
+              <span className="text-[#00A397]">discovery to scale.</span>
             </h2>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8DA7C4] tabular-nums">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A0AAA7] tabular-nums">
               Stage {current.step} / 07
             </span>
             <button
@@ -112,7 +112,7 @@ export function MethodologySection() {
                 setActiveStep((s) => (s - 1 + PROPOSED_STAGES.length) % PROPOSED_STAGES.length)
               }
               aria-label="Previous methodology stage"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[#00A397] hover:text-[#5EEAD4]"
+              className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-white/[0.12] bg-[#101516] text-[#F3F6F5] transition-colors hover:border-[#00A397] hover:text-[#00A397]"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -120,7 +120,7 @@ export function MethodologySection() {
               type="button"
               onClick={() => setActiveStep((s) => (s + 1) % PROPOSED_STAGES.length)}
               aria-label="Next methodology stage"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[#00A397] hover:text-[#5EEAD4]"
+              className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-white/[0.12] bg-[#101516] text-[#F3F6F5] transition-colors hover:border-[#00A397] hover:text-[#00A397]"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -131,7 +131,7 @@ export function MethodologySection() {
         <div className="mt-12">
           <div className="relative mb-4 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.08]">
             <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-[#00A397] via-[#1976D2] to-[#5EEAD4]"
+              className="h-full rounded-full bg-gradient-to-r from-[#00A397] via-[#1976D2] to-[#2DD4BF]"
               animate={{ width: `${progressPct}%` }}
               transition={{ duration: 0.4, ease: MOTION_TOKENS.ease.smooth }}
             />
@@ -147,29 +147,29 @@ export function MethodologySection() {
                   type="button"
                   onClick={() => setActiveStep(idx)}
                   data-cursor="OPEN"
-                  className={`group relative flex flex-col items-start rounded-2xl border p-3.5 text-left transition-all duration-200 ${
+                  className={`group relative flex flex-col items-start rounded-[12px] border p-3.5 text-left transition-all duration-200 ${
                     isSelected
-                      ? "border-[#00A397]/60 bg-[#00A397]/[0.14] shadow-[0_12px_28px_-14px_rgba(0,163,151,0.5)]"
+                      ? "border-[#00A397]/60 bg-[#151B1C] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                       : isPassed
-                        ? "border-white/15 bg-white/[0.04] text-white"
-                        : "border-white/[0.07] bg-white/[0.02] text-[#8DA7C4] hover:border-white/20 hover:text-white"
+                        ? "border-white/[0.12] bg-[#101516] text-[#F3F6F5]"
+                        : "border-white/[0.07] bg-[#0A0D0E] text-[#697571] hover:border-white/20 hover:text-[#F3F6F5]"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between font-mono text-[10px] tracking-[0.18em] tabular-nums">
-                    <span className={isSelected ? "text-[#5EEAD4]" : "text-[#7D96B3]"}>
+                    <span className={isSelected ? "text-[#00A397]" : "text-[#697571]"}>
                       {stage.step}
                     </span>
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
                         isSelected
-                          ? "bg-[#5EEAD4] shadow-[0_0_8px_#5EEAD4]"
+                          ? "bg-[#00A397]"
                           : isPassed
-                            ? "bg-[#00A397]"
+                            ? "bg-[#00A397]/60"
                             : "bg-white/20"
                       }`}
                     />
                   </div>
-                  <span className="mt-2 text-[13px] font-medium leading-snug text-white">
+                  <span className="mt-2 text-[13px] font-medium leading-snug text-[#F3F6F5]">
                     {stage.name}
                   </span>
                 </button>
@@ -186,24 +186,24 @@ export function MethodologySection() {
             animate={{ opacity: 1, y: 0 }}
             exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: MOTION_TOKENS.ease.smooth }}
-            className="mt-8 grid gap-6 rounded-3xl border border-white/[0.1] bg-[#0B1220]/90 p-7 sm:p-10 lg:grid-cols-12 lg:gap-10"
+            className="mt-8 grid gap-6 rounded-[18px] border border-white/[0.09] bg-[#101516] p-7 sm:p-10 lg:grid-cols-12 lg:gap-10"
           >
             <div className="flex flex-col justify-between lg:col-span-7">
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#5EEAD4]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00A397]">
                     Stage {current.step}
                   </span>
                   <span className="h-3 w-[1px] bg-white/15" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8DA7C4]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A0AAA7]">
                     SAP Activate &amp; Clean-Core Governance
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-[clamp(1.8rem,3vw,2.6rem)] font-light tracking-[-0.03em] text-white">
+                <h3 className="type-featured mt-4 text-[#F3F6F5]">
                   {current.name}
                 </h3>
-                <p className="mt-3 max-w-xl text-[16px] leading-[1.7] text-[#C4D5E8]">
+                <p className="mt-3 max-w-xl text-[16px] leading-[1.7] text-[#A0AAA7]">
                   {current.focus}
                 </p>
               </div>
@@ -220,32 +220,32 @@ export function MethodologySection() {
             </div>
 
             <div className="grid gap-4 lg:col-span-5">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#05080F]/80 p-5">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5EEAD4]">
+              <div className="rounded-[12px] border border-white/[0.08] bg-[#0A0D0E] p-5">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#00A397]">
                   <Cpu className="h-3.5 w-3.5" />
                   Tooling &amp; Accelerators
                 </div>
-                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#E2EEF9]">
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#F3F6F5]">
                   {current.tooling}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.08] bg-[#05080F]/80 p-5">
+              <div className="rounded-[12px] border border-white/[0.08] bg-[#0A0D0E] p-5">
                 <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#60A5FA]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Stage Deliverable
                 </div>
-                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#E2EEF9]">
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#F3F6F5]">
                   {current.outcome}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#00A397]/25 bg-[#00A397]/[0.07] p-5">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5EEAD4]">
+              <div className="rounded-[12px] border border-[#00A397]/30 bg-[#00A397]/[0.08] p-5">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#2DD4BF]">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Governance Gate
                 </div>
-                <p className="mt-2 text-[14px] font-medium text-white">
+                <p className="mt-2 text-[14px] font-medium text-[#F3F6F5]">
                   {current.gate}
                 </p>
               </div>

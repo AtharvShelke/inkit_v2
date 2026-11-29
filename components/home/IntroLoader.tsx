@@ -30,7 +30,7 @@ export function IntroLoader() {
     <div
       aria-hidden="true"
       onClick={() => setPhase("done")}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#030508] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#07090A] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         phase === "fading"
           ? "pointer-events-none scale-[1.025] opacity-0"
           : "cursor-pointer scale-100 opacity-100"
@@ -45,9 +45,9 @@ export function IntroLoader() {
           className="h-9 w-auto opacity-95"
         />
         <div className="h-[1px] w-40 overflow-hidden rounded-full bg-white/15">
-          <div className="h-full w-full origin-left animate-[scale-x_0.55s_cubic-bezier(0.22,1,0.36,1)_forwards] bg-gradient-to-r from-sky-400 via-teal-200 to-white" />
+          <div className="h-full w-full origin-left animate-[scale-x_0.55s_cubic-bezier(0.22,1,0.36,1)_forwards] bg-gradient-to-r from-[#00A397] via-[#2DD4BF] to-[#F3F6F5]" />
         </div>
-        <span className="font-mono text-[9.5px] uppercase tracking-[0.26em] text-[#849FBE]">
+        <span className="font-mono text-[9.5px] uppercase tracking-[0.26em] text-[#A0AAA7]">
           SAP GOLD PARTNER · ENTERPRISE INTELLIGENCE
         </span>
       </div>

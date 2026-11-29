@@ -29,9 +29,9 @@ export default function EnquiryPage() {
             immediate
             gradientFromWord={3}
             text="Tell Us About Your Enterprise Landscape."
-            className="mt-5 max-w-4xl text-[clamp(2.3rem,5vw,4.3rem)] font-light leading-[1.06] tracking-[-0.03em] text-white"
+            className="type-section mt-5 max-w-4xl text-[#F3F6F5]"
           />
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#BED1E6]">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A0AAA7]">
             Share your current systems, objectives, and timeline. Your brief goes directly to our Melbourne HQ and regional delivery leads.
           </p>
         </div>
@@ -55,15 +55,15 @@ export default function EnquiryPage() {
             <div className="titanium-surface rounded-2xl p-7">
               <MonoLabel>DIRECT CHANNELS</MonoLabel>
               <div className="mt-4 space-y-2 text-sm">
-                <p className="text-white">
+                <p className="text-[#F3F6F5]">
                   Email:{" "}
-                  <a href={`mailto:${config.email}`} className="text-sky-300 hover:underline">
+                  <a href={`mailto:${config.email}`} className="text-[#00A397] hover:underline">
                     {config.email}
                   </a>
                 </p>
-                <p className="text-[#B6C9DF]">
+                <p className="text-[#A0AAA7]">
                   Melbourne HQ Phone:{" "}
-                  <a href="tel:+61423297917" className="text-white hover:underline">
+                  <a href="tel:+61423297917" className="text-[#F3F6F5] hover:underline">
                     {config.phone}
                   </a>
                 </p>
@@ -78,17 +78,17 @@ export default function EnquiryPage() {
                     key={`${o.city}-${i}`}
                     className="border-b border-white/[0.07] pb-4 last:border-none last:pb-0"
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-sky-300">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#00A397]">
                       {o.region}
                     </p>
-                    <p className="mt-1 text-sm font-medium text-white">
+                    <p className="mt-1 text-sm font-medium text-[#F3F6F5]">
                       {o.country} — {o.city}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#9BB2CD]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#A0AAA7]">
                       {o.address}
                     </p>
                     {o.phone && (
-                      <p className="mt-1 font-mono text-[11px] text-[#7D97B8]">
+                      <p className="mt-1 font-mono text-[11px] text-[#697571]">
                         {o.phone}
                       </p>
                     )}

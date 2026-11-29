@@ -5,7 +5,6 @@ import { getPackagedSolutions } from "@/lib/cms";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { KineticText } from "@/components/ui/KineticText";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export const metadata: Metadata = {
   title: "Premium Packaged Solutions & Products",
@@ -42,30 +41,30 @@ export default function SolutionsIndexPage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto grid max-w-[1380px] gap-6 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
+      <section className="light-canvas arch-grid-light border-t border-[#0B1220]/10 py-20 sm:py-28">
+        <div className="mx-auto grid max-w-[1380px] gap-7 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
           {solutions.map((pkg) => (
-            <SpotlightCard
+            <div
               key={pkg.slug}
-              className="flex flex-col justify-between rounded-2xl p-8"
+              className="editorial-card-light flex flex-col justify-between rounded-3xl p-8 sm:p-10"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full border border-teal-300/35 bg-teal-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-teal-200">
+                  <span className="rounded-full bg-[#00A397]/12 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#00A397]">
                     {pkg.badge}
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-300">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#1976D2]">
                     {pkg.timeline}
                   </span>
                 </div>
-                <h2 className="mt-5 text-3xl font-light text-white">{pkg.name}</h2>
-                <p className="mt-2 text-sm text-[#B3C8DF]">{pkg.tagline}</p>
+                <h2 className="mt-5 text-3xl font-light text-[#0B1220]">{pkg.name}</h2>
+                <p className="mt-2 text-sm text-[#475569]">{pkg.tagline}</p>
 
-                <div className="mt-6 border-t border-white/10 pt-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7590B1]">
+                <div className="mt-6 border-t border-[#0B1220]/10 pt-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D97706]">
                     Problem Solved
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#9BB2CD]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#3B4B63]">
                     {pkg.problem}
                   </p>
                 </div>
@@ -73,26 +72,26 @@ export default function SolutionsIndexPage() {
                 <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
                   {pkg.metrics.map((m) => (
                     <div key={m.label}>
-                      <p className="headline-gradient-soft text-xl font-light">{m.value}</p>
-                      <p className="text-xs text-[#809BB9]">{m.label}</p>
+                      <p className="text-xl font-light text-[#0B1220] tabular-nums">{m.value}</p>
+                      <p className="text-xs text-[#64748B]">{m.label}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-white/10 pt-6">
-                <MagneticButton variant="primary" href={`/solutions/${pkg.slug}`} cursorLabel="OPEN">
+              <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[#0B1220]/10 pt-6">
+                <MagneticButton variant="teal" href={`/solutions/${pkg.slug}`} cursorLabel="OPEN">
                   View Architecture
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </MagneticButton>
                 <Link
                   href={`/enquiry?solution=${encodeURIComponent(pkg.slug)}`}
-                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-300 hover:underline"
+                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B1220] hover:text-[#00A397] hover:underline"
                 >
                   Request Demo →
                 </Link>
               </div>
-            </SpotlightCard>
+            </div>
           ))}
         </div>
       </section>

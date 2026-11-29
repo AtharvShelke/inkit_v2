@@ -63,10 +63,10 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             mode="word"
             immediate
             text={`${cs.client}: ${cs.title}`}
-            className="mt-5 max-w-4xl text-[clamp(2.2rem,5vw,4.2rem)] font-light leading-[1.06] tracking-[-0.03em] text-white"
+            className="type-section mt-5 max-w-4xl text-[#F3F6F5]"
           />
 
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#C6D8EC]">
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#A0AAA7]">
             {cs.overview}
           </p>
 

@@ -39,7 +39,7 @@ export default function CareersPage() {
               href={config.careersPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F5F7FA] px-6 py-3 text-xs font-medium text-[#05070B] shadow-[0_10px_30px_-8px_rgba(245,247,250,0.42)] transition hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-full bg-[#00A397] px-6 py-3 text-xs font-medium text-white shadow-[0_12px_30px_-8px_rgba(0,163,151,0.5)] transition hover:bg-[#00B5A7]"
             >
               Open INK IT Careers Portal
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -47,6 +47,42 @@ export default function CareersPage() {
             <MagneticButton variant="outlined" href="/gcc" cursorLabel="EXPLORE">
               Explore Young Talent Program
             </MagneticButton>
+          </div>
+        </div>
+      </section>
+
+      <section className="light-canvas arch-grid-light border-t border-[#0B1220]/10 py-20 sm:py-24">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+          <MonoLabel tone="light">WHY BUILD YOUR CAREER AT INK IT</MonoLabel>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                index: "01",
+                title: "Global Enterprise Exposure",
+                detail:
+                  "Work directly on multi-country SAP S/4HANA, SuccessFactors, CX, PeopleSoft, and BTP programmes across APAC, MEA, and North America.",
+              },
+              {
+                index: "02",
+                title: "Architect-Led Mentorship",
+                detail:
+                  "Grow alongside certified SAP Gold & Oracle specialists through structured enablement, certifications, and our Global Competency Centre.",
+              },
+              {
+                index: "03",
+                title: "Human-First Culture",
+                detail:
+                  "High ownership, transparent leadership, and collaborative delivery teams spanning Melbourne, Adelaide, Kuala Lumpur, Dubai, Riyadh, India, and the US.",
+              },
+            ].map((item) => (
+              <div key={item.index} className="editorial-card-light rounded-3xl p-7">
+                <span className="font-mono text-[11px] font-medium text-[#00A397]">
+                  {item.index}
+                </span>
+                <h2 className="mt-3 text-xl font-medium text-[#0B1220]">{item.title}</h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">{item.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
