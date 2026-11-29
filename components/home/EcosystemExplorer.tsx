@@ -16,7 +16,7 @@ import {
 import { useEnvironment } from "@/components/environment/EnvironmentContext";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { KineticText, ParallaxWatermark } from "@/components/ui/KineticText";
+import { KineticText } from "@/components/ui/KineticText";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { useLenisRef } from "@/components/layout/SmoothScrollProvider";
 import { MOTION_TOKENS, useReducedMotionPref } from "@/lib/motion";
@@ -24,11 +24,11 @@ import { MOTION_TOKENS, useReducedMotionPref } from "@/lib/motion";
 gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORY_ACCENTS: Record<EcosystemCategory, string> = {
-  "Customer Experience": "#22d3ee",
-  "Enterprise Management": "#60a5fa",
-  "People and Workforce": "#5eead4",
-  "Procurement and Supply Chain": "#34d399",
-  "Data, AI and Integration": "#38bdf8",
+  "Customer Experience": "#00A397",
+  "Enterprise Management": "#1976D2",
+  "People and Workforce": "#2DD4BF",
+  "Procurement and Supply Chain": "#41704C",
+  "Data, AI and Integration": "#D97706",
 };
 
 export function EcosystemExplorer() {
@@ -128,31 +128,23 @@ export function EcosystemExplorer() {
       id="ecosystem"
       ref={sectionRef}
       data-chapter="2"
-      className="relative overflow-x-clip py-16 lg:py-0"
+      className="relative overflow-x-clip border-t border-white/[0.08] bg-[#05080F] py-20 sm:py-24 lg:py-28"
     >
-      <ParallaxWatermark
-        text="ECOSYSTEM"
-        speed={0.14}
-        className="pointer-events-none absolute -left-8 top-20 text-[clamp(4.5rem,11vw,10rem)] opacity-75"
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 opacity-40"
+        style={{
+          background: `radial-gradient(60% 100% at 50% 0%, ${accent}1F, transparent 70%)`,
+        }}
       />
 
-      <div
-        ref={runwayRef}
-        data-sticky-runway
-        data-step-count={ECOSYSTEM_CATEGORIES.length}
-        className="relative lg:min-h-[300vh]"
-      >
-        <div
-          ref={stickyRef}
-          data-sticky-stage
-          className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:sticky lg:top-[76px] lg:flex lg:min-h-[calc(100svh-80px)] lg:flex-col lg:justify-center lg:px-12 lg:py-3"
-        >
-        <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3">
-              <MonoLabel>INTERACTIVE TECHNOLOGY ECOSYSTEM</MonoLabel>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300 tabular-nums">
-                ({String(activeCatIndex + 1).padStart(2, "0")} / 0{ECOSYSTEM_CATEGORIES.length})
+              <MonoLabel>03 · ENTERPRISE TECHNOLOGY TOPOLOGY</MonoLabel>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5EEAD4] tabular-nums">
+                ({String(activeCatIndex + 1).padStart(2, "0")} / 0{ECOSYSTEM_CATEGORIES.length}) · 32 PLATFORMS
               </span>
             </div>
             <KineticText
@@ -160,11 +152,11 @@ export function EcosystemExplorer() {
               mode="scrub"
               highlightWords={["SAP", "Enterprise"]}
               text="Explore Our Connected SAP & Enterprise Landscape."
-              className="mt-1.5 text-[clamp(1.65rem,2.9vw,2.55rem)] font-light leading-[1.06] tracking-[-0.028em] text-white"
+              className="mt-3 text-[clamp(2rem,3.6vw,3.2rem)] font-light leading-[1.06] tracking-[-0.03em] text-white"
             />
           </div>
           <p className="max-w-sm font-mono text-[9.5px] leading-relaxed uppercase tracking-[0.15em] text-[#8DA7C4]">
-            Grouping is presentation-only to help you navigate capabilities — not an official SAP taxonomy.
+            Interactive architecture map · Select any pillar or node to inspect capabilities.
           </p>
         </div>
 
@@ -195,7 +187,16 @@ export function EcosystemExplorer() {
                     layoutId="eco-active-tab"
                     transition={MOTION_TOKENS.ease.appleSpring}
                     className="titanium-surface absolute inset-0 -z-10 rounded-xl border-sky-300/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_24px_-12px_rgba(0,0,0,0.75)]"
-                  />
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-2 bottom-2 w-[2.5px] rounded-full"
+                      style={{
+                        backgroundColor: catColor,
+                        boxShadow: `0 0 10px ${catColor}`,
+                      }}
+                    />
+                  </motion.span>
                 )}
                 <div className="flex w-full items-center justify-between font-mono text-[9px] tabular-nums tracking-[0.16em]">
                   <span style={{ color: selected ? catColor : "#7993B3" }}>
@@ -318,10 +319,15 @@ export function EcosystemExplorer() {
           {/* Right: Live Selected Node Inspector + CTA */}
           {activeService && (
             <SpotlightCard className="relative flex flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-5 lg:col-span-5">
-              {/* Subtle pillar-tinted ambient glow */}
+              {/* Dual pillar-tinted ambient glows for spatial depth */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full opacity-[0.14] blur-3xl transition-colors duration-500"
+                className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full opacity-[0.22] blur-3xl transition-colors duration-500"
+                style={{ backgroundColor: accent }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-16 -left-16 h-44 w-44 rounded-full opacity-[0.1] blur-3xl transition-colors duration-500"
                 style={{ backgroundColor: accent }}
               />
 
@@ -408,7 +414,6 @@ export function EcosystemExplorer() {
               </AnimatePresence>
             </SpotlightCard>
           )}
-        </div>
         </div>
       </div>
     </section>

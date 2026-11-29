@@ -1,317 +1,160 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { getTestimonials } from "@/lib/cms";
 import { MonoLabel } from "@/components/ui/MonoLabel";
-import { KineticText } from "@/components/ui/KineticText";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { useLenisRef } from "@/components/layout/SmoothScrollProvider";
-import { useReducedMotionPref } from "@/lib/motion";
-
-gsap.registerPlugin(ScrollTrigger);
+import { MOTION_TOKENS, useReducedMotionPref } from "@/lib/motion";
 
 export function ClientVoicesSection() {
   const testimonials = getTestimonials();
-  const runwayRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const lenisRef = useLenisRef();
   const [activeIdx, setActiveIdx] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const reducedMotion = useReducedMotionPref();
+  const active = testimonials[activeIdx] || testimonials[0];
 
-  // Apple-style native CSS sticky runway + GPU horizontal glide on desktop
-  useEffect(() => {
-    const runway = runwayRef.current;
-    const sticky = stickyRef.current;
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!runway || !sticky || !viewport || !track || reducedMotion) return;
-
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      const getMaxShift = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-      gsap.set(track, { x: 0 });
-      setScrollProgress(0);
-
-      ScrollTrigger.create({
-        trigger: runway,
-        start: "top 76px",
-        end: () => `bottom ${Math.round(76 + sticky.offsetHeight)}`,
-        scrub: 0.35,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const shift = getMaxShift();
-          gsap.set(track, { x: -self.progress * shift });
-          setScrollProgress(self.progress);
-          const approx = Math.min(
-            testimonials.length - 1,
-            Math.round(self.progress * (testimonials.length - 1))
-          );
-          setActiveIdx(approx);
-        },
-      });
-
-      return () => {
-        gsap.set(track, { clearProps: "transform" });
-      };
-    });
-
-    return () => mm.revert();
-  }, [reducedMotion, testimonials.length]);
-
-  const scrollToIndex = (idx: number) => {
-    const clamped = Math.max(0, Math.min(testimonials.length - 1, idx));
-    setActiveIdx(clamped);
-
-    const isDesktop =
-      typeof window !== "undefined" &&
-      window.matchMedia("(min-width: 1024px)").matches &&
-      !reducedMotion;
-
-    if (isDesktop && runwayRef.current && stickyRef.current) {
-      const runwayTop = window.scrollY + runwayRef.current.getBoundingClientRect().top;
-      const startY = Math.max(0, runwayTop - 76);
-      const travel = Math.max(
-        1,
-        runwayRef.current.offsetHeight - stickyRef.current.offsetHeight
-      );
-      const targetY = Math.max(
-        0,
-        startY + (clamped / Math.max(1, testimonials.length - 1)) * travel
-      );
-      if (lenisRef?.current) {
-        lenisRef.current.scrollTo(targetY, { duration: 0.75 });
-      } else {
-        window.scrollTo({ top: targetY, behavior: "smooth" });
-      }
-      return;
-    }
-
-    const vp = viewportRef.current;
-    const track = trackRef.current;
-    if (!vp || !track) return;
-    const child = track.children[clamped] as HTMLElement | undefined;
-    if (child) {
-      vp.scrollTo({
-        left: child.offsetLeft - 16,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  const activeItem = testimonials[activeIdx] ?? testimonials[0];
+  const prev = () =>
+    setActiveIdx((i) => (i - 1 + testimonials.length) % testimonials.length);
+  const next = () => setActiveIdx((i) => (i + 1) % testimonials.length);
 
   return (
-    <section data-chapter="6" className="relative overflow-x-clip py-14 lg:py-0">
-      <div
-        ref={runwayRef}
-        data-sticky-runway
-        data-step-count={testimonials.length}
-        className="relative lg:min-h-[320vh]"
-      >
-        <div
-          ref={stickyRef}
-          data-sticky-stage
-          className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:sticky lg:top-[76px] lg:flex lg:h-[calc(100svh-76px)] lg:max-h-[860px] lg:flex-col lg:justify-between lg:px-12 lg:py-5 xl:py-6"
-        >
-          {/* Top Editorial Header & Active Telemetry */}
-          <div className="shrink-0">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <MonoLabel>CLIENT VOICES · 01–{String(testimonials.length).padStart(2, "0")}</MonoLabel>
-                  <span className="inline-flex items-center rounded-md border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-sky-300 tabular-nums">
-                    {String(activeIdx + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+    <section
+      data-chapter="6"
+      className="light-canvas relative overflow-x-clip border-t border-[#0B1220]/10 py-20 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-6 border-b border-[#0B1220]/10 pb-8 sm:flex-row sm:items-end">
+          <div>
+            <MonoLabel tone="light">06 · CLIENT VOICES</MonoLabel>
+            <h2 className="mt-4 text-[clamp(2rem,3.8vw,3.3rem)] font-light leading-[1.06] tracking-[-0.035em] text-[#0B1220]">
+              Trusted by enterprise leaders{" "}
+              <span className="font-normal text-[#00A397]">worldwide.</span>
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <span className="mr-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#64748B] tabular-nums">
+              {String(activeIdx + 1).padStart(2, "0")} /{" "}
+              {String(testimonials.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous client testimonial"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0B1220]/15 bg-white text-[#0B1220] transition-colors hover:border-[#00A397] hover:text-[#00A397]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next client testimonial"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0B1220]/15 bg-white text-[#0B1220] transition-colors hover:border-[#00A397] hover:text-[#00A397]"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Editorial Split Quote Stage */}
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Featured Editorial Quote */}
+          <div className="lg:col-span-8">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.client}
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: MOTION_TOKENS.ease.smooth }}
+                className="flex h-full flex-col justify-between rounded-3xl border border-[#0B1220]/10 bg-white p-7 shadow-[0_24px_60px_-32px_rgba(11,18,32,0.16)] sm:p-11"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#00A397]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#00A397]">
+                      <Quote className="h-3 w-3" />
+                      {active.solutionArea}
+                    </span>
+                    <div className="flex h-11 items-center rounded-xl border border-[#0B1220]/8 bg-[#FCFBF9] px-3.5">
+                      <Image
+                        src={active.logo}
+                        alt={active.client}
+                        width={110}
+                        height={32}
+                        className="h-6 w-auto object-contain"
+                      />
+                    </div>
+                  </div>
+
+                  <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.16em] text-[#1976D2]">
+                    {active.headline}
+                  </p>
+
+                  <blockquote className="mt-4 text-[clamp(1.35rem,2.35vw,2.05rem)] font-light leading-[1.38] tracking-[-0.02em] text-[#0B1220]">
+                    &ldquo;{active.quote}&rdquo;
+                  </blockquote>
+                </div>
+
+                <div className="mt-10 flex items-center justify-between border-t border-[#0B1220]/10 pt-6">
+                  <div>
+                    <p className="text-[16px] font-medium text-[#0B1220]">
+                      {active.client}
+                    </p>
+                    <p className="mt-0.5 text-[13.5px] text-[#64748B]">
+                      {active.role}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#00A397]">
+                    Verified Client Story
                   </span>
                 </div>
-                <KineticText
-                  as="h2"
-                  mode="scrub"
-                  highlightWords={["Spoken", "Directly."]}
-                  text="Embedded Partnerships, Spoken Directly."
-                  className="mt-2 text-[clamp(1.6rem,2.75vw,2.5rem)] font-light leading-[1.08] tracking-[-0.03em] text-white"
-                />
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="inline-flex items-center rounded-full border border-white/[0.12] bg-[#060B15]/80 p-0.5 backdrop-blur-md">
-                  <button
-                    type="button"
-                    onClick={() => scrollToIndex(activeIdx - 1)}
-                    disabled={activeIdx === 0}
-                    aria-label="Previous client testimonial"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/85 transition hover:bg-white/[0.08] hover:text-white disabled:pointer-events-none disabled:opacity-30"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                  </button>
-                  <span className="h-3.5 w-px bg-white/[0.1]" aria-hidden="true" />
-                  <button
-                    type="button"
-                    onClick={() => scrollToIndex(activeIdx + 1)}
-                    disabled={activeIdx >= testimonials.length - 1}
-                    aria-label="Next client testimonial"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/85 transition hover:bg-white/[0.08] hover:text-white disabled:pointer-events-none disabled:opacity-30"
-                  >
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {activeItem && (
-              <div className="mt-3 hidden items-center justify-between border-t border-white/[0.07] pt-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7D96B5] lg:flex">
-                <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-sky-300/85 shadow-[0_0_8px_rgba(56,189,248,0.65)]" />
-                  <span className="text-[#CFE0F5]">{activeItem.client}</span>
-                  <span className="text-white/25">·</span>
-                  <span>{activeItem.solutionArea}</span>
-                </div>
-                <span className="text-[#6E86A3]">{activeItem.role}</span>
-              </div>
-            )}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          {/* Apple Coverflow Depth Track (native scroll on mobile, GPU sticky glide on desktop) */}
-          <div className="mt-5 lg:mt-0 lg:flex lg:min-h-0 lg:flex-1 lg:items-center">
-            <div
-              ref={viewportRef}
-              onScroll={(e) => {
-                if (
-                  typeof window !== "undefined" &&
-                  window.matchMedia("(min-width: 1024px)").matches &&
-                  !reducedMotion
-                ) {
-                  return;
-                }
-                const target = e.currentTarget;
-                const maxScroll = Math.max(1, target.scrollWidth - target.clientWidth);
-                const ratio = target.scrollLeft / maxScroll;
-                setScrollProgress(ratio);
-                const approx = Math.round(ratio * Math.max(0, testimonials.length - 1));
-                if (approx >= 0 && approx < testimonials.length) {
-                  setActiveIdx(approx);
-                }
-              }}
-              className="no-scrollbar w-full overflow-x-auto py-1 lg:overflow-hidden lg:[mask-image:linear-gradient(to_right,transparent_0%,black_2%,black_98%,transparent_100%)]"
-            >
-              <div
-                ref={trackRef}
-                className="flex w-max snap-x snap-mandatory gap-4 lg:gap-5 lg:snap-none lg:will-change-transform"
-              >
-                {testimonials.map((t, i) => {
-                  const isActive = i === activeIdx;
-                  return (
-                    <div
-                      key={t.client}
-                      onClick={() => scrollToIndex(i)}
-                      className={`w-[310px] shrink-0 snap-start cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[400px] lg:w-[430px] xl:w-[450px] ${
-                        isActive
-                          ? "scale-100 opacity-100"
-                          : "scale-[0.96] opacity-65 hover:opacity-90"
-                      }`}
-                    >
-                      <SpotlightCard
-                        accentColor="rgba(56, 189, 248, 0.14)"
-                        className={`flex h-full flex-col justify-between p-5 sm:p-6 ${
-                          isActive
-                            ? "border-sky-300/40 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9),0_0_32px_-18px_rgba(56,189,248,0.28)]"
-                            : "border-white/[0.08]"
-                        }`}
-                      >
-                        <div className="flex h-full flex-col justify-between">
-                          <div>
-                            <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-                              <div className="logo-plaque flex h-9 items-center rounded-lg px-3 py-1">
-                                <Image
-                                  src={t.logo}
-                                  alt={t.client}
-                                  width={104}
-                                  height={28}
-                                  className="max-h-5 w-auto object-contain"
-                                />
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <span className="rounded-md border border-sky-300/20 bg-sky-400/[0.06] px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.15em] text-sky-200">
-                                  {t.solutionArea}
-                                </span>
-                                <span className="font-mono text-[10px] text-white/40 tabular-nums">
-                                  {String(i + 1).padStart(2, "0")}
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="mt-4 flex items-start gap-2.5">
-                              <Quote className="mt-0.5 h-4 w-4 shrink-0 text-sky-400/75" />
-                              <h3 className="text-[18px] font-normal leading-snug tracking-[-0.015em] text-white sm:text-[19px]">
-                                “{t.headline}”
-                              </h3>
-                            </div>
-
-                            <p className="mt-3 line-clamp-5 text-[13px] leading-[1.62] text-[#B8CCE2] sm:text-[13.5px]">
-                              {t.quote}
-                            </p>
-                          </div>
-
-                          <div className="mt-5 flex items-end justify-between gap-3 border-t border-white/[0.08] pt-3.5">
-                            <div className="min-w-0">
-                              <p className="truncate text-[13.5px] font-medium text-white">
-                                {t.client}
-                              </p>
-                              <p className="truncate text-[11.5px] text-[#849FBE]">{t.role}</p>
-                            </div>
-                            <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-teal-300/85">
-                              <span className="h-1.5 w-1.5 rounded-full bg-teal-300 shadow-[0_0_8px_rgba(45,212,191,0.65)]" />
-                              Verified
-                            </span>
-                          </div>
-                        </div>
-                      </SpotlightCard>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Progress & Chapter Rail */}
-          <div className="mt-4 flex shrink-0 items-center justify-between gap-4 lg:mt-0">
-            <div className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E86A3] lg:flex">
-              <span>Scroll to explore</span>
-              <div className="h-1 w-24 overflow-hidden rounded-full bg-white/[0.08]">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-sky-400 to-teal-300 transition-[width] duration-150"
-                  style={{ width: `${Math.max(8, Math.round(scrollProgress * 100))}%` }}
-                />
-              </div>
-            </div>
-
-            <div className="mx-auto flex items-center justify-center gap-1.5 lg:mx-0">
-              {testimonials.map((t, i) => {
-                const active = i === activeIdx;
+          {/* Right: Interactive Client Index */}
+          <div className="flex flex-col justify-between gap-2 lg:col-span-4">
+            <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#64748B]">
+              Select Organisation
+            </p>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+              {testimonials.map((item, idx) => {
+                const isSelected = idx === activeIdx;
                 return (
                   <button
-                    key={t.client}
+                    key={item.client}
                     type="button"
-                    aria-label={`View testimonial from ${t.client}`}
-                    onClick={() => scrollToIndex(i)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      active
-                        ? "w-7 bg-gradient-to-r from-sky-300 to-teal-300 shadow-[0_0_12px_rgba(56,189,248,0.45)]"
-                        : "w-1.5 bg-white/20 hover:bg-white/45"
+                    onClick={() => setActiveIdx(idx)}
+                    className={`group flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-200 ${
+                      isSelected
+                        ? "border-[#00A397] bg-[#0B1220] text-white shadow-[0_12px_28px_-14px_rgba(11,18,32,0.5)]"
+                        : "border-[#0B1220]/10 bg-white text-[#0B1220] hover:border-[#00A397]/50"
                     }`}
-                  />
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-[13.5px] font-medium">
+                        {item.client}
+                      </p>
+                      <p
+                        className={`mt-0.5 truncate font-mono text-[9.5px] uppercase tracking-[0.14em] ${
+                          isSelected ? "text-[#5EEAD4]" : "text-[#64748B]"
+                        }`}
+                      >
+                        {item.solutionArea}
+                      </p>
+                    </div>
+                    <span
+                      className={`font-mono text-[10px] tabular-nums ${
+                        isSelected ? "text-[#5EEAD4]" : "text-[#94A3B8]"
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                  </button>
                 );
               })}
-            </div>
-
-            <div className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E86A3] tabular-nums lg:block">
-              {String(testimonials.length).padStart(2, "0")} Partner Voices
             </div>
           </div>
         </div>

@@ -160,9 +160,10 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   data-cursor="OPEN"
                   onMouseEnter={() => setHoveredNav(item.label)}
-                  className={`relative rounded-full px-3.5 py-1.5 text-[12.5px] font-medium tracking-[-0.01em] transition-colors duration-200 ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium tracking-[-0.01em] transition-colors duration-200 ${
                     active || isHighlighted
                       ? "text-white"
                       : "text-[#B8C9DF] hover:text-white"
@@ -174,6 +175,9 @@ export function Navbar() {
                       transition={MOTION_TOKENS.ease.appleSpring}
                       className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-white/[0.12] bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
                     />
+                  )}
+                  {active && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#00A397] shadow-[0_0_8px_#00A397]" />
                   )}
                   <RollingText text={item.label} />
                 </Link>
@@ -302,12 +306,12 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Optical pill CTA + mobile toggle */}
+        {/* Right: Primary Teal Pill CTA + mobile toggle */}
         <div className="flex items-center gap-3">
           <Link
             href={config.navigation.cta.href}
             data-cursor="TALK"
-            className="cta-outlined-glow hidden rounded-full px-5 py-2 text-[12.5px] font-medium tracking-[-0.01em] text-[#F0F6FC] transition-transform duration-200 active:scale-[0.97] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-[#00A397] px-5 py-2 text-[12.5px] font-medium tracking-[-0.01em] text-white shadow-[0_8px_24px_-8px_rgba(0,163,151,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-200 hover:bg-[#00B5A7] active:scale-[0.97] sm:inline-flex"
           >
             <RollingText text={config.navigation.cta.label} />
           </Link>

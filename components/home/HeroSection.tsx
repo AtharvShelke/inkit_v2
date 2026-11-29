@@ -1,31 +1,27 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
-import { ECOSYSTEM_CATEGORIES, getSiteConfig, type EcosystemCategory } from "@/lib/cms";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ECOSYSTEM_CATEGORIES, type EcosystemCategory } from "@/lib/cms";
 import { useEnvironment } from "@/components/environment/EnvironmentContext";
 import { KineticText } from "@/components/ui/KineticText";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { MonoLabel } from "@/components/ui/MonoLabel";
 import { HeroLinearDemo } from "@/components/home/HeroLinearDemo";
 import { useReducedMotionPref } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PILLAR_ACCENTS: Record<EcosystemCategory, string> = {
-  "Customer Experience": "#22d3ee",
-  "Enterprise Management": "#60a5fa",
-  "People and Workforce": "#5eead4",
-  "Procurement and Supply Chain": "#34d399",
-  "Data, AI and Integration": "#38bdf8",
+  "Customer Experience": "#00A397",
+  "Enterprise Management": "#1976D2",
+  "People and Workforce": "#2DD4BF",
+  "Procurement and Supply Chain": "#41704C",
+  "Data, AI and Integration": "#D97706",
 };
 
 export function HeroSection() {
-  const config = getSiteConfig();
   const { setHoveredPillar, scrollToEcosystem } = useEnvironment();
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -129,15 +125,18 @@ export function HeroSection() {
         ref={contentRef}
         className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-1 flex-col justify-between px-5 will-change-transform sm:px-8 lg:px-12"
       >
-        {/* Top Studio Eyebrow + Apple/Stripe/Linear Editorial Lockup + Live Demo */}
-        <div className="my-auto flex flex-col justify-between gap-8 py-4 lg:flex-row lg:items-center lg:gap-12">
-          <div className="max-w-[660px] xl:max-w-[720px]">
-            <div ref={eyebrowRef} className="mb-5 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl">
-                <MonoLabel>SAP GOLD PARTNER</MonoLabel>
+        {/* Top Studio Eyebrow + Apple/Dayos/Linear Editorial Lockup + Live INK.OS Command Surface */}
+        <div className="my-auto grid items-center gap-10 py-6 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6 xl:pr-4">
+            <div ref={eyebrowRef} className="mb-6 flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-[#00A397]/30 bg-[#00A397]/[0.08] px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00A397] shadow-[0_0_8px_#00A397]" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5EEAD4]">
+                  SAP Gold Partner
+                </span>
                 <span className="h-3 w-[1px] bg-white/15" aria-hidden="true" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A8C1DF]">
-                  SAP PCOE · ISO 27001
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B8CCE1]">
+                  SAP PCOE · Oracle · ISO 27001
                 </span>
               </span>
             </div>
@@ -149,22 +148,22 @@ export function HeroSection() {
               delay={0.06}
               gradientFromWord={3}
               text="Engineering the Future of Enterprise Intelligence."
-              className="text-[clamp(2.45rem,4.6vw,4.55rem)] font-light leading-[1.03] tracking-[-0.038em] text-white"
+              className="text-[clamp(2.7rem,4.9vw,4.95rem)] font-light leading-[1.01] tracking-[-0.04em] text-white"
             />
 
             <div ref={subRef}>
-              <p className="mt-5 max-w-xl text-[15.5px] leading-[1.65] text-[#C8D8EA] sm:text-[17.5px] sm:font-light">
-                Connecting people, processes and technology through intelligent SAP and enterprise applications built to scale from prototype to global production.
+              <p className="mt-6 max-w-xl text-[16px] leading-[1.68] text-[#B9CCE0] sm:text-[18px] sm:font-light">
+                Connecting people, processes and technology through intelligent SAP and Oracle enterprise platforms built to scale from blueprint to global production.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <MagneticButton
-                  variant="primary"
+                  variant="teal"
                   cursorLabel="EXPLORE"
                   onClick={() => scrollToEcosystem()}
                   ariaLabel="Explore Our Capabilities"
                 >
-                  Explore Our Capabilities
+                  Explore Capabilities
                   <ArrowRight className="h-3.5 w-3.5" />
                 </MagneticButton>
                 <MagneticButton variant="outlined" href="/enquiry" cursorLabel="TALK">
@@ -172,119 +171,58 @@ export function HeroSection() {
                 </MagneticButton>
               </div>
 
-              {/* Official Partner & Security Accreditations — Apple/Stripe Credential Strip */}
-              <div className="mt-7">
-                <div className="mb-2.5 flex items-center gap-2">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-300/90" />
-                  <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#8FA8C6]">
-                    Verified Partner &amp; Security Accreditations
-                  </span>
+              {/* Architectural Telemetry Strip */}
+              <div className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-white/[0.1] pt-6">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7D96B3]">
+                    Established
+                  </p>
+                  <p className="mt-1.5 text-xl font-light tracking-[-0.02em] text-white tabular-nums">
+                    2014 <span className="text-xs text-[#00A397]">AU</span>
+                  </p>
                 </div>
-
-                <div className="grid max-w-2xl grid-cols-1 gap-2.5 sm:grid-cols-3">
-                  <a
-                    href={config.sapPartnerProfileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="VERIFY"
-                    title="Verify SAP Gold Partner Profile"
-                    className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-white/[0.11] bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_28px_-16px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-sky-300/35 hover:from-white/[0.09] hover:to-white/[0.03] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_32px_-14px_rgba(56,189,248,0.25)] active:scale-[0.98]"
-                  >
-                    <div className="flex h-10 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/[0.94] px-2.5 shadow-[inset_0_1px_0_#ffffff]">
-                      <Image
-                        src="/images/brand/sap-gold-partner.png"
-                        alt="SAP Gold Partner"
-                        width={108}
-                        height={36}
-                        priority
-                        className="h-[22px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[12px] font-medium tracking-[-0.01em] text-white">
-                        SAP Gold
-                      </p>
-                      <p className="mt-0.5 flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-sky-300/85">
-                        <span>Verify</span>
-                        <ArrowUpRight className="h-2.5 w-2.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </p>
-                    </div>
-                  </a>
-
-                  <Link
-                    href="/services/oracle-services"
-                    data-cursor="OPEN"
-                    title="Oracle Partner Capabilities"
-                    className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-white/[0.11] bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_28px_-16px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-sky-300/35 hover:from-white/[0.09] hover:to-white/[0.03] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_32px_-14px_rgba(56,189,248,0.25)] active:scale-[0.98]"
-                  >
-                    <div className="flex h-10 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/[0.94] px-2.5 shadow-[inset_0_1px_0_#ffffff]">
-                      <Image
-                        src="/images/brand/oracle-partner.png"
-                        alt="Oracle Partner"
-                        width={104}
-                        height={36}
-                        priority
-                        className="h-[22px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[12px] font-medium tracking-[-0.01em] text-white">
-                        Oracle Partner
-                      </p>
-                      <p className="mt-0.5 flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-sky-300/85">
-                        <span>Explore</span>
-                        <ArrowUpRight className="h-2.5 w-2.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </p>
-                    </div>
-                  </Link>
-
-                  <a
-                    href="https://www.sustainablecertification.com.au/index.php/iso-27001-information-security-management/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="VERIFY"
-                    title="ISO/IEC 27001:2022 Certified"
-                    className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-white/[0.11] bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_28px_-16px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-emerald-300/35 hover:from-white/[0.09] hover:to-white/[0.03] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_32px_-14px_rgba(52,211,153,0.25)] active:scale-[0.98]"
-                  >
-                    <div className="flex h-10 w-11 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/[0.94] px-2 shadow-[inset_0_1px_0_#ffffff]">
-                      <Image
-                        src="/images/brand/iso-27001.png"
-                        alt="ISO/IEC 27001:2022 Certified"
-                        width={48}
-                        height={36}
-                        priority
-                        className="h-[26px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[12px] font-medium tracking-[-0.01em] text-white">
-                        ISO 27001:2022
-                      </p>
-                      <p className="mt-0.5 flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-emerald-300/90">
-                        <span>Certified</span>
-                        <ArrowUpRight className="h-2.5 w-2.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </p>
-                    </div>
-                  </a>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7D96B3]">
+                    Ecosystem
+                  </p>
+                  <p className="mt-1.5 text-xl font-light tracking-[-0.02em] text-white tabular-nums">
+                    32 <span className="text-xs text-[#60A5FA]">Platforms</span>
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7D96B3]">
+                    Delivery
+                  </p>
+                  <p className="mt-1.5 text-xl font-light tracking-[-0.02em] text-white tabular-nums">
+                    07 <span className="text-xs text-[#5EEAD4]">Hubs</span>
+                  </p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div ref={demoRef} className="w-full max-w-[390px] shrink-0 lg:ml-auto">
+          {/* INK.OS Interactive Command Surface */}
+          <div
+            ref={demoRef}
+            className="relative w-full lg:col-span-6 lg:ml-auto lg:max-w-[560px]"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-12 h-80 w-80 rounded-full opacity-25 blur-[90px]"
+              style={{
+                background:
+                  "radial-gradient(circle, #00A397 0%, #1976D2 55%, transparent 100%)",
+              }}
+            />
             <HeroLinearDemo />
           </div>
         </div>
 
-        {/* Lower Apple-inspired 5-Pillar Interactive Studio Dock + Scroll Cue */}
-        <div className="relative mt-6 flex flex-col justify-between gap-5 pt-5 lg:flex-row lg:items-end">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-white/[0.14] via-white/[0.06] to-transparent"
-          />
+        {/* Lower 5-Pillar Architectural Index Bar + Scroll Cue */}
+        <div className="relative mt-auto flex flex-col justify-between gap-4 border-t border-white/[0.09] pt-5 lg:flex-row lg:items-center">
           <div
             ref={dockRef}
-            className="grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
+            className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5"
           >
             {ECOSYSTEM_CATEGORIES.map((cat, idx) => {
               const accent = PILLAR_ACCENTS[cat];
@@ -296,16 +234,12 @@ export function HeroSection() {
                   onMouseEnter={() => setHoveredPillar(cat)}
                   onMouseLeave={() => setHoveredPillar(null)}
                   onClick={() => scrollToEcosystem(cat)}
-                  className="titanium-surface-interactive group relative flex flex-col items-start overflow-hidden rounded-2xl px-3.5 py-3 text-left active:scale-[0.98]"
+                  className="group relative flex flex-col items-start py-1.5 text-left transition-opacity hover:opacity-100"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-4 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  />
-                  <div className="flex w-full items-center justify-between font-mono text-[9.5px] tabular-nums tracking-[0.18em] text-[#86A2C2]">
+                  <div className="flex w-full items-center justify-between font-mono text-[9.5px] tabular-nums tracking-[0.2em] text-[#7E97B4]">
                     <span className="inline-flex items-center gap-2">
                       <span
-                        className="h-1.5 w-1.5 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-125"
+                        className="h-1.5 w-1.5 rounded-full transition-transform duration-300 group-hover:scale-125"
                         style={{
                           backgroundColor: accent,
                           boxShadow: `0 0 8px ${accent}`,
@@ -313,11 +247,16 @@ export function HeroSection() {
                       />
                       0{idx + 1}
                     </span>
-                    <ArrowUpRight className="h-3 w-3 opacity-45 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky-300 group-hover:opacity-100" />
+                    <ArrowUpRight className="h-3 w-3 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white group-hover:opacity-100" />
                   </div>
-                  <span className="mt-1.5 text-[12.5px] font-normal leading-snug tracking-[-0.01em] text-[#DAE6F4] transition-colors duration-200 group-hover:text-white">
+                  <span className="mt-1.5 text-[12.5px] font-normal leading-snug tracking-[-0.01em] text-[#C8D8EA] transition-colors duration-200 group-hover:text-white">
                     {cat}
                   </span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-[1.5px] w-0 rounded-full transition-all duration-300 group-hover:w-full"
+                    style={{ backgroundColor: accent }}
+                  />
                 </button>
               );
             })}
@@ -326,10 +265,18 @@ export function HeroSection() {
           <a
             href="#credibility"
             data-cursor="DOWN"
-            className="group inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#A8C0DC] backdrop-blur-md transition-all duration-300 hover:border-white/20 hover:bg-white/[0.06] hover:text-white lg:self-end"
+            aria-label="Scroll down to Credentials section"
+            className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-2 backdrop-blur-md transition-all duration-300 hover:border-[#00A397]/50 hover:bg-white/[0.08] lg:self-center"
           >
-            <span className="animate-scroll-cue block h-3.5 w-[1px] origin-top bg-gradient-to-b from-sky-300 to-transparent" />
-            <span>Scroll</span>
+            <span className="animate-scroll-cue block h-4 w-[1.5px] origin-top bg-gradient-to-b from-[#00A397] to-transparent" />
+            <span className="flex flex-col text-left leading-tight">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#5EEAD4]">
+                Scroll
+              </span>
+              <span className="mt-0.5 text-[11px] font-medium tracking-[-0.01em] text-[#D7E4F3] transition-colors group-hover:text-white">
+                02 · Credentials
+              </span>
+            </span>
           </a>
         </div>
       </div>

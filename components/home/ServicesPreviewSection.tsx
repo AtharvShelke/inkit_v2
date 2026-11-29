@@ -1,24 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Plus, Minus } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Layers } from "lucide-react";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { KineticText } from "@/components/ui/KineticText";
-import { ScrollLineDraw } from "@/components/ui/MotionPrimitives";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { useLenisRef } from "@/components/layout/SmoothScrollProvider";
 import { MOTION_TOKENS, useReducedMotionPref } from "@/lib/motion";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface CapabilityPreview {
   id: string;
   index: string;
+  accent: string;
   title: string;
   headline: string;
   description: string;
@@ -31,10 +24,11 @@ const CAPABILITY_PILLARS: CapabilityPreview[] = [
   {
     id: "cx",
     index: "01",
+    accent: "#00A397",
     title: "Customer Experience & Commerce",
     headline: "Unified B2B & B2C commerce, quoting, service, and field execution.",
     description:
-      "We help enterprises connect every customer touchpoint — from guided commerce and CPQ quoting to AI-powered service resolution and field technician dispatch — backed by S/4HANA integration.",
+      "Connect every customer touchpoint — from guided commerce and CPQ quoting to AI-powered service resolution and field technician dispatch — backed by S/4HANA integration.",
     products: [
       { label: "SAP Commerce Cloud", slug: "sap-commerce-cloud" },
       { label: "SAP Sales & Service Cloud", slug: "sap-sales-service-cloud" },
@@ -55,10 +49,11 @@ const CAPABILITY_PILLARS: CapabilityPreview[] = [
   {
     id: "erp",
     index: "02",
+    accent: "#1976D2",
     title: "Enterprise Core & RISE with SAP",
     headline: "Clean-core ERP modernisation across SAP S/4HANA, ECC, and Oracle EBS.",
     description:
-      "From greenfield S/4HANA Cloud implementations and RISE with SAP transformations to SAP Signavio process mining and Cloud ALM lifecycle governance, we keep your core agile and upgrade-ready.",
+      "From greenfield S/4HANA Cloud implementations and RISE with SAP transformations to SAP Signavio process mining and Cloud ALM lifecycle governance, keeping your core agile.",
     products: [
       { label: "SAP S/4HANA Cloud", slug: "sap-s-4-hana" },
       { label: "RISE with SAP", slug: "rise-with-sap" },
@@ -75,10 +70,11 @@ const CAPABILITY_PILLARS: CapabilityPreview[] = [
   {
     id: "hxm",
     index: "03",
+    accent: "#0D9488",
     title: "People, Payroll & Workforce",
     headline: "Global Hire-to-Retire across SAP SuccessFactors & Oracle PeopleSoft.",
     description:
-      "Proven across 8,500–16,000+ employee enterprises and Australian universities, we combine SAP SuccessFactors, our 14-week HR Imprint package, and our dedicated PeopleSoft Centre of Excellence.",
+      "Proven across 8,500–16,000+ employee enterprises and Australian universities, combining SAP SuccessFactors, our 14-week HR Imprint package, and our dedicated PeopleSoft CoE.",
     products: [
       { label: "SAP SuccessFactors HCM", slug: "successfactors" },
       { label: "HR Imprint (14-Week Package)", slug: "sap-hr-imprint" },
@@ -99,10 +95,11 @@ const CAPABILITY_PILLARS: CapabilityPreview[] = [
   {
     id: "btp",
     index: "04",
+    accent: "#D97706",
     title: "Data, AI, BTP & Automation",
     headline: "Side-by-side innovation, governed data clouds, and enterprise AI agents.",
     description:
-      "Extend SAP without modifying your core. We engineer SAP BTP integrations, Business Data Cloud and Analytics Cloud models, SAP Joule AI workflows, and RPA/conversational automation.",
+      "Extend SAP without modifying your core. We engineer SAP BTP integrations, Business Data Cloud and Analytics Cloud models, SAP Joule AI workflows, and RPA automation.",
     products: [
       { label: "SAP BTP", slug: "sap-btp-service" },
       { label: "SAP Business Data Cloud", slug: "sap-bdc" },
@@ -123,10 +120,11 @@ const CAPABILITY_PILLARS: CapabilityPreview[] = [
   {
     id: "supply",
     index: "05",
+    accent: "#41704C",
     title: "Procurement & Supply Chain",
     headline: "Resilient planning, supplier networks, and connected order orchestration.",
     description:
-      "Connect demand sensing, supply planning, strategic sourcing, and omnichannel order fulfilment across SAP Ariba, SAP Integrated Business Planning (IBP), and Order Management Services.",
+      "Connect demand sensing, supply planning, strategic sourcing, and omnichannel order fulfilment across SAP Ariba, SAP Integrated Business Planning (IBP), and Order Management.",
     products: [
       { label: "SAP Ariba", slug: "sap-ariba-service" },
       { label: "SAP IBP", slug: "sap-ibp" },
@@ -142,136 +140,79 @@ const CAPABILITY_PILLARS: CapabilityPreview[] = [
 ];
 
 export function ServicesPreviewSection() {
-  const [openId, setOpenId] = useState<string>("cx");
-  const sectionRef = useRef<HTMLElement>(null);
-  const runwayRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const lenisRef = useLenisRef();
+  const [activeId, setActiveId] = useState<string>("cx");
   const reducedMotion = useReducedMotionPref();
-
-  // Desktop sticky master-detail runway: explores all 5 capability pillars without layout jumps
-  useEffect(() => {
-    const runway = runwayRef.current;
-    const sticky = stickyRef.current;
-    if (!runway || !sticky || reducedMotion) return;
-
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      ScrollTrigger.create({
-        trigger: runway,
-        start: "top 76px",
-        end: () => `bottom ${Math.round(76 + sticky.offsetHeight)}`,
-        scrub: true,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const idx = Math.min(
-            CAPABILITY_PILLARS.length - 1,
-            Math.floor(self.progress * CAPABILITY_PILLARS.length)
-          );
-          const target = CAPABILITY_PILLARS[idx];
-          if (target) setOpenId(target.id);
-        },
-      });
-    });
-
-    return () => mm.revert();
-  }, [reducedMotion]);
-
-  const activeIdx = Math.max(
-    0,
-    CAPABILITY_PILLARS.findIndex((c) => c.id === openId)
-  );
-  const activeItem = CAPABILITY_PILLARS[activeIdx] || CAPABILITY_PILLARS[0];
-
-  const selectPillarDesktop = (idx: number) => {
-    const target = CAPABILITY_PILLARS[idx];
-    if (target) setOpenId(target.id);
-    if (!runwayRef.current || !stickyRef.current || reducedMotion) return;
-    const runwayTop = window.scrollY + runwayRef.current.getBoundingClientRect().top;
-    const startY = Math.max(0, runwayTop - 76);
-    const travel = Math.max(
-      1,
-      runwayRef.current.offsetHeight - stickyRef.current.offsetHeight
-    );
-    const targetY = Math.round(
-      startY + ((idx + 0.35) / CAPABILITY_PILLARS.length) * travel
-    );
-    if (lenisRef?.current) {
-      lenisRef.current.scrollTo(targetY, { duration: 0.65 });
-    } else {
-      window.scrollTo({ top: targetY, behavior: "smooth" });
-    }
-  };
+  const activeItem =
+    CAPABILITY_PILLARS.find((c) => c.id === activeId) || CAPABILITY_PILLARS[0];
 
   return (
-    <section ref={sectionRef} data-chapter="3" className="relative overflow-x-clip py-16 lg:py-0">
-      <div
-        ref={runwayRef}
-        data-sticky-runway
-        data-step-count={CAPABILITY_PILLARS.length}
-        className="relative lg:min-h-[300vh]"
-      >
-        <div
-          ref={stickyRef}
-          data-sticky-stage
-          className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:sticky lg:top-[76px] lg:flex lg:min-h-[calc(100svh-80px)] lg:flex-col lg:justify-center lg:px-12 lg:py-3"
-        >
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <section
+      data-chapter="3"
+      className="light-stone relative overflow-x-clip border-t border-[#0B1220]/10 py-20 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-6 border-b border-[#0B1220]/10 pb-10 sm:flex-row sm:items-end">
           <div>
-            <div className="flex items-center gap-3">
-              <MonoLabel>SERVICES & CAPABILITIES</MonoLabel>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300 tabular-nums">
-                ({String(activeIdx + 1).padStart(2, "0")} / 0{CAPABILITY_PILLARS.length})
-              </span>
-            </div>
-            <KineticText
-              as="h2"
-              mode="scrub"
-              highlightWords={["Enterprise", "Delivery."]}
-              text="Full-Lifecycle Enterprise Delivery."
-              className="mt-1.5 text-[clamp(1.65rem,2.9vw,2.55rem)] font-light leading-[1.06] tracking-[-0.028em] text-white"
-            />
+            <MonoLabel tone="light">02 · WHAT WE DO</MonoLabel>
+            <h2 className="mt-4 max-w-2xl text-[clamp(2.1rem,4vw,3.6rem)] font-light leading-[1.06] tracking-[-0.035em] text-[#0B1220]">
+              Five enterprise practices engineered as{" "}
+              <span className="font-normal text-[#00A397]">one connected core.</span>
+            </h2>
           </div>
-          <MagneticButton variant="outlined" href="/services" cursorLabel="ALL">
-            Browse All 32 Services
+
+          <MagneticButton variant="dark" href="/services" cursorLabel="ALL">
+            Explore All 32 Services
             <ArrowUpRight className="h-3.5 w-3.5" />
           </MagneticButton>
         </div>
 
-        <ScrollLineDraw className="mt-3.5" />
-
-        {/* Desktop Fixed-Height Split Master-Detail Slide */}
-        <div className="mt-4 hidden gap-5 lg:grid lg:grid-cols-12 lg:items-stretch">
-          <div className="flex flex-col justify-between gap-2 lg:col-span-5">
-            {CAPABILITY_PILLARS.map((item, idx) => {
-              const isSelected = activeItem.id === item.id;
+        {/* Interactive Split-Screen Capability Explorer */}
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Interactive Capability Index */}
+          <div className="flex flex-col divide-y divide-[#0B1220]/10 border-b border-[#0B1220]/10 lg:col-span-5">
+            {CAPABILITY_PILLARS.map((pillar) => {
+              const isSelected = pillar.id === activeItem.id;
               return (
                 <button
-                  key={item.id}
+                  key={pillar.id}
                   type="button"
-                  onClick={() => selectPillarDesktop(idx)}
-                  className={`relative flex items-start gap-3.5 rounded-2xl border px-4 py-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
-                    isSelected
-                      ? "border-sky-300/40 bg-gradient-to-b from-white/[0.08] to-white/[0.03] opacity-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_14px_30px_-14px_rgba(0,0,0,0.8)] backdrop-blur-xl"
-                      : "border-white/[0.06] bg-white/[0.02] opacity-65 hover:border-white/18 hover:bg-white/[0.045] hover:opacity-95"
+                  onClick={() => setActiveId(pillar.id)}
+                  onMouseEnter={() => setActiveId(pillar.id)}
+                  data-cursor="VIEW"
+                  className={`group relative flex w-full items-start gap-4 py-5 text-left transition-colors duration-200 ${
+                    isSelected ? "opacity-100" : "opacity-65 hover:opacity-95"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
-                      layoutId="service-focus-beam"
+                      layoutId="whatwedo-active-bar"
                       transition={MOTION_TOKENS.ease.appleSpring}
-                      className="absolute left-0 top-2.5 bottom-2.5 w-[2.5px] rounded-full bg-gradient-to-b from-sky-400 to-teal-300 shadow-[0_0_12px_rgba(56,189,248,0.65)]"
+                      className="absolute bottom-0 left-0 top-0 w-[3px] rounded-full"
+                      style={{ backgroundColor: pillar.accent }}
                     />
                   )}
-                  <span className="mt-0.5 font-mono text-[11px] tabular-nums tracking-[0.18em] text-sky-400">
-                    {item.index}
+                  <span
+                    className="pl-3 font-mono text-[11px] font-medium tracking-[0.18em] tabular-nums"
+                    style={{ color: isSelected ? pillar.accent : "#64748B" }}
+                  >
+                    {pillar.index}
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-[15.5px] font-medium tracking-[-0.015em] text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-0.5 line-clamp-1 text-[11.5px] text-[#9BB2CD]">
-                      {item.headline}
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-[17px] font-medium tracking-[-0.015em] text-[#0B1220] sm:text-[18.5px]">
+                        {pillar.title}
+                      </h3>
+                      <ArrowUpRight
+                        className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                          isSelected
+                            ? "translate-x-0.5 -translate-y-0.5 text-[#0B1220]"
+                            : "text-[#64748B] opacity-0 group-hover:opacity-100"
+                        }`}
+                      />
+                    </div>
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-[#475569]">
+                      {pillar.headline}
                     </p>
                   </div>
                 </button>
@@ -279,230 +220,106 @@ export function ServicesPreviewSection() {
             })}
           </div>
 
-          <SpotlightCard className="relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6 lg:col-span-7">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_85%_0%,rgba(56,189,248,0.11),transparent_70%)]"
-            />
+          {/* Right: Live Architectural Blueprint Panel */}
+          <div className="lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeItem.id}
-                initial={reducedMotion ? false : { opacity: 0, y: 8, filter: "blur(4px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={reducedMotion ? undefined : { opacity: 0, y: -6, filter: "blur(4px)" }}
-                transition={{ duration: 0.22, ease: MOTION_TOKENS.ease.smooth }}
-                className="relative z-10 flex h-full flex-col justify-between"
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: MOTION_TOKENS.ease.smooth }}
+                className="editorial-card-light flex h-full flex-col justify-between rounded-3xl p-7 sm:p-10"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                    <span className="font-mono text-[10px] tabular-nums uppercase tracking-[0.2em] text-sky-300">
-                      PILLAR {activeItem.index} · {activeItem.title.toUpperCase()}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span
+                      className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em]"
+                      style={{
+                        backgroundColor: `${activeItem.accent}14`,
+                        color: activeItem.accent,
+                      }}
+                    >
+                      <Layers className="h-3 w-3" />
+                      Practice {activeItem.index}
                     </span>
-                    <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[9.5px] tabular-nums uppercase tracking-[0.16em] text-[#8FA8C6]">
-                      {activeItem.products.length} PLATFORMS
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#64748B]">
+                      {activeItem.products.length} Core Platforms
                     </span>
                   </div>
 
-                  <h3 className="mt-3.5 text-xl font-light leading-snug tracking-[-0.02em] text-white sm:text-[22px]">
+                  <h3 className="mt-5 text-[clamp(1.5rem,2.4vw,2.15rem)] font-light leading-[1.18] tracking-[-0.025em] text-[#0B1220]">
                     {activeItem.headline}
                   </h3>
-
-                  <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-[#C6D7EA]">
+                  <p className="mt-4 text-[15px] leading-[1.7] text-[#475569]">
                     {activeItem.description}
                   </p>
 
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <p className="mb-2 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#839DBB]">
-                        Key Benefits
-                      </p>
-                      <ul className="space-y-1.5">
-                        {activeItem.benefits.map((b) => (
-                          <li
-                            key={b}
-                            className="flex items-start gap-2 text-xs leading-relaxed text-[#E2EEF9] sm:text-[13px]"
-                          >
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.6)]" />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
+                  {/* Platform Stack Pills */}
+                  <div className="mt-7">
+                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#64748B]">
+                      Platforms &amp; Accelerators
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {activeItem.products.map((prod) => (
+                        <Link
+                          key={prod.slug}
+                          href={`/services/${prod.slug}`}
+                          data-cursor="OPEN"
+                          className="group inline-flex items-center gap-1.5 rounded-full border border-[#0B1220]/12 bg-[#FCFBF9] px-3.5 py-1.5 text-[12.5px] font-medium text-[#0B1220] transition-all duration-200 hover:border-[#00A397] hover:bg-white hover:text-[#00A397]"
+                        >
+                          <span>{prod.label}</span>
+                          <ArrowUpRight className="h-3 w-3 text-[#64748B] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#00A397]" />
+                        </Link>
+                      ))}
                     </div>
+                  </div>
 
-                    <div>
-                      <p className="mb-2 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#839DBB]">
-                        Included Platforms
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {activeItem.products.map((prod) => (
-                          <Link
-                            key={prod.slug}
-                            href={`/services/${prod.slug}`}
-                            className="rounded-full border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 text-[11.5px] text-[#DAE7F5] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/50 hover:bg-sky-400/12 hover:text-white"
-                          >
-                            {prod.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
+                  {/* Verified Outcomes */}
+                  <div className="mt-7 border-t border-[#0B1220]/8 pt-6">
+                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#64748B]">
+                      Enterprise Outcomes
+                    </p>
+                    <ul className="space-y-2.5">
+                      {activeItem.benefits.map((b) => (
+                        <li
+                          key={b}
+                          className="flex items-start gap-2.5 text-[14px] text-[#1E293B]"
+                        >
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0"
+                            style={{ color: activeItem.accent }}
+                          />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-3.5">
-                  <MagneticButton
-                    variant="primary"
-                    cursorLabel="TALK"
-                    href={`/enquiry?service=${encodeURIComponent(activeItem.products[0].slug)}`}
+                {/* Linked Case Study Bar */}
+                {activeItem.caseStudy && (
+                  <Link
+                    href={`/case-study/${activeItem.caseStudy.slug}`}
+                    data-cursor="READ"
+                    className="group mt-8 flex items-center justify-between gap-4 rounded-2xl border border-[#0B1220]/10 bg-[#FCFBF9] p-4 transition-all duration-200 hover:border-[#00A397]/50 hover:bg-white"
                   >
-                    Request Consultation
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </MagneticButton>
-
-                  {activeItem.caseStudy && (
-                    <Link
-                      href={`/case-study/${activeItem.caseStudy.slug}`}
-                      className="group inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[11.5px] text-sky-300 transition-all duration-200 hover:border-sky-300/35 hover:bg-sky-400/10 hover:text-sky-200"
-                    >
-                      <span>{activeItem.caseStudy.title}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Link>
-                  )}
-                </div>
+                    <div>
+                      <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#00A397]">
+                        Featured Client Proof
+                      </p>
+                      <p className="mt-1 text-[14px] font-medium text-[#0B1220]">
+                        {activeItem.caseStudy.title}
+                      </p>
+                    </div>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B1220] text-white transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#00A397]">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+                )}
               </motion.div>
             </AnimatePresence>
-          </SpotlightCard>
-        </div>
-
-        {/* Mobile / Tablet Expandable Accordion */}
-        <div className="divide-y divide-white/[0.08] lg:hidden">
-          {CAPABILITY_PILLARS.map((item) => {
-            const isOpen = openId === item.id;
-            return (
-              <div
-                key={item.id}
-                className={`relative py-5 transition-all duration-500 sm:py-6 ${
-                  isOpen ? "opacity-100" : "opacity-65 hover:opacity-90"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenId(isOpen ? "" : item.id);
-                    setTimeout(() => ScrollTrigger.refresh(), 380);
-                  }}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-start justify-between gap-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-                >
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-8">
-                    <span className="font-mono text-xs tracking-[0.2em] text-sky-400">
-                      {item.index}
-                    </span>
-                    <div>
-                      <h3 className="text-[clamp(1.3rem,2.3vw,2.05rem)] font-light tracking-[-0.02em] text-white transition-colors hover:text-sky-200">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-[#9BB2CD] sm:text-sm">
-                        {item.headline}
-                      </p>
-                    </div>
-                  </div>
-                  <span
-                    className={`mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                      isOpen
-                        ? "border-sky-300/50 bg-sky-400/15 text-sky-200"
-                        : "border-white/15 bg-white/[0.04] text-[#C6DAEE]"
-                    }`}
-                  >
-                    {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={reducedMotion ? false : { opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
-                      transition={{ duration: 0.36, ease: MOTION_TOKENS.ease.outExpo }}
-                      className="overflow-hidden"
-                    >
-                      <div className="mt-6 grid gap-6">
-                        <div className="space-y-4">
-                          <p className="text-[15px] leading-relaxed text-[#C6D7EA]">
-                            {item.description}
-                          </p>
-
-                          <div>
-                            <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#839DBB]">
-                              Key Benefits
-                            </p>
-                            <ul className="space-y-2">
-                              {item.benefits.map((b) => (
-                                <li
-                                  key={b}
-                                  className="flex items-start gap-2.5 text-sm text-[#E2EEF9]"
-                                >
-                                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
-                                  <span>{b}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-
-                        <SpotlightCard className="flex flex-col justify-between p-6">
-                          <div>
-                            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#839DBB]">
-                              Included Platforms
-                            </p>
-                            <div className="flex flex-wrap gap-2">
-                              {item.products.map((prod) => (
-                                <Link
-                                  key={prod.slug}
-                                  href={`/services/${prod.slug}`}
-                                  className="rounded-full border border-white/14 bg-white/[0.04] px-3.5 py-1.5 text-xs text-[#DAE7F5] transition hover:border-sky-300/60 hover:bg-sky-400/12 hover:text-white"
-                                >
-                                  {prod.label}
-                                </Link>
-                              ))}
-                            </div>
-
-                            {item.caseStudy && (
-                              <div className="mt-5 border-t border-white/10 pt-4">
-                                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#839DBB]">
-                                  Related Outcome
-                                </p>
-                                <Link
-                                  href={`/case-study/${item.caseStudy.slug}`}
-                                  className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-sky-300 hover:underline"
-                                >
-                                  {item.caseStudy.title}
-                                  <ArrowUpRight className="h-3.5 w-3.5" />
-                                </Link>
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="mt-6">
-                            <MagneticButton
-                              variant="primary"
-                              cursorLabel="TALK"
-                              href={`/enquiry?service=${encodeURIComponent(item.products[0].slug)}`}
-                            >
-                              Request Consultation
-                              <ArrowUpRight className="h-3.5 w-3.5" />
-                            </MagneticButton>
-                          </div>
-                        </SpotlightCard>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
-        <ScrollLineDraw className="mt-6 lg:hidden" />
+          </div>
         </div>
       </div>
     </section>

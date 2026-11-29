@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Command, Pause, Play, Sparkles } from "lucide-react";
+import { Pause, Play, Sparkles } from "lucide-react";
 import { MOTION_TOKENS, useReducedMotionPref } from "@/lib/motion";
 
 type ItemStatus = "queued" | "running" | "done";

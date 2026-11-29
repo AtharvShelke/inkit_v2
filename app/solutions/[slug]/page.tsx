@@ -91,43 +91,48 @@ export default async function SolutionDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="light-canvas arch-grid-light border-t border-[#0B1220]/10 py-20 sm:py-24">
         <div className="mx-auto grid max-w-[1380px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
           <div className="space-y-8 lg:col-span-6">
-            <div>
-              <MonoLabel>THE CHALLENGE IT SOLVES</MonoLabel>
-              <p className="mt-4 text-base leading-relaxed text-[#B8CCE1]">
+            <div className="rounded-2xl border border-[#0B1220]/10 bg-white p-6">
+              <MonoLabel tone="light">THE CHALLENGE IT SOLVES</MonoLabel>
+              <p className="mt-3 text-base leading-relaxed text-[#475569]">
                 {pkg.problem}
               </p>
             </div>
-            <div>
-              <MonoLabel>PACKAGED SOLUTION</MonoLabel>
-              <p className="mt-4 text-base leading-relaxed text-[#E0ECFA]">
+            <div className="rounded-2xl border border-[#00A397]/25 bg-white p-6">
+              <MonoLabel tone="light">PACKAGED SOLUTION ARCHITECTURE</MonoLabel>
+              <p className="mt-3 text-base leading-relaxed text-[#0B1220]">
                 {pkg.solution}
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-6 border-t border-white/10 pt-6 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-6 border-t border-[#0B1220]/10 pt-6 sm:grid-cols-4">
               {pkg.metrics.map((m) => (
                 <div key={m.label}>
-                  <p className="headline-gradient-soft text-2xl font-light">{m.value}</p>
-                  <p className="mt-1 text-xs text-[#94ADC8]">{m.label}</p>
+                  <p className="text-2xl font-light text-[#0B1220] tabular-nums">{m.value}</p>
+                  <p className="mt-1 text-xs text-[#64748B]">{m.label}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="titanium-surface arch-grid rounded-2xl p-7 lg:col-span-6">
-            <MonoLabel>EXECUTION WORKFLOW</MonoLabel>
+          <div className="rounded-3xl border border-[#0B1220]/15 bg-[#060B15] p-7 text-white shadow-[0_28px_60px_-28px_rgba(11,18,32,0.4)] lg:col-span-6">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <MonoLabel>EXECUTION PIPELINE</MonoLabel>
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5EEAD4]">
+                {pkg.timeline}
+              </span>
+            </div>
             <div className="mt-6 space-y-3.5">
               {pkg.workflowStages.map((stage, idx) => (
                 <div
                   key={stage}
-                  className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#04070D]/60 px-4 py-3.5"
+                  className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5"
                 >
-                  <span className="font-mono text-xs text-sky-300">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#00A397]/20 font-mono text-[10px] text-[#5EEAD4]">
                     0{idx + 1}
                   </span>
-                  <span className="text-sm text-white">{stage}</span>
+                  <span className="text-sm font-medium text-white">{stage}</span>
                 </div>
               ))}
             </div>

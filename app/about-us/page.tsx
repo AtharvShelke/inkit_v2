@@ -5,7 +5,6 @@ import { getOffices, getSiteConfig } from "@/lib/cms";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { KineticText } from "@/components/ui/KineticText";
-import { ScrollLineDraw } from "@/components/ui/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Our Story — About INK IT Solutions",
@@ -23,6 +22,10 @@ export default function AboutUsPage() {
   return (
     <main className="relative z-10">
       <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.11)_0%,transparent_68%)] blur-3xl"
+        />
         <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <MonoLabel>OUR STORY · 2014–2026</MonoLabel>
           <KineticText
@@ -69,24 +72,23 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-20">
+      {/* Why Choose Us — Warm Architectural Canvas */}
+      <section className="light-canvas arch-grid-light border-t border-[#0B1220]/10 py-20 sm:py-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-          <ScrollLineDraw className="mb-14" />
-          <MonoLabel>WHY ENTERPRISES PARTNER WITH INK IT</MonoLabel>
+          <MonoLabel tone="light">WHY ENTERPRISES PARTNER WITH INK IT</MonoLabel>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {config.whyChooseUs.map((item, idx) => (
               <div
                 key={item.title}
-                className="titanium-surface rounded-2xl p-6"
+                className="editorial-card-light rounded-2xl p-6"
               >
-                <span className="font-mono text-[11px] text-sky-400">
+                <span className="font-mono text-[11px] font-medium text-[#00A397]">
                   0{idx + 1}
                 </span>
-                <h2 className="mt-3 text-xl font-normal text-white">
+                <h2 className="mt-3 text-xl font-medium text-[#0B1220]">
                   {item.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#9BB2CD]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                   {item.detail}
                 </p>
               </div>

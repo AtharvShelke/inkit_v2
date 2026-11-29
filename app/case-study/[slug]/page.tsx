@@ -110,39 +110,39 @@ export default async function CaseStudyDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Challenge & Solution Narrative */}
-      <section className="py-20">
+      {/* Challenge & Solution Narrative — Warm Architectural Canvas */}
+      <section className="light-canvas arch-grid-light border-t border-[#0B1220]/10 py-20 sm:py-24">
         <div className="mx-auto grid max-w-[1380px] gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:px-12">
-          <div className="titanium-surface rounded-2xl p-7 sm:p-9">
-            <MonoLabel>CHALLENGES</MonoLabel>
-            <h2 className="mt-3 text-2xl font-light text-white">
-              Operational & Technical Bottlenecks
+          <div className="editorial-card-light rounded-3xl p-7 sm:p-10">
+            <MonoLabel tone="light">CHALLENGES</MonoLabel>
+            <h2 className="mt-3 text-2xl font-light text-[#0B1220]">
+              Operational &amp; Technical Bottlenecks
             </h2>
             <ul className="mt-6 space-y-3.5">
               {cs.challenges.map((item, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-[#B2C7DF]"
+                  className="flex items-start gap-3 text-sm leading-relaxed text-[#475569]"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D97706]" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="titanium-surface rounded-2xl p-7 sm:p-9">
-            <MonoLabel>SOLUTION ARCHITECTURE</MonoLabel>
-            <h2 className="mt-3 text-2xl font-light text-white">
+          <div className="editorial-card-light rounded-3xl border-[#00A397]/25 p-7 sm:p-10">
+            <MonoLabel tone="light">SOLUTION ARCHITECTURE</MonoLabel>
+            <h2 className="mt-3 text-2xl font-light text-[#0B1220]">
               How INK IT Engineered the Solution
             </h2>
             <ul className="mt-6 space-y-3.5">
               {cs.solution.map((item, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-[#D4E2F3]"
+                  className="flex items-start gap-3 text-sm leading-relaxed text-[#1E293B]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00A397]" />
                   <span>{item}</span>
                 </li>
               ))}

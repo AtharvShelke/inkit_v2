@@ -19,19 +19,20 @@ export interface ChapterMeta {
   index: number;
   code: string;
   label: string;
+  summary: string;
 }
 
 export const HOMEPAGE_CHAPTERS: ChapterMeta[] = [
-  { index: 0, code: "01 / 10", label: "HERO" },
-  { index: 1, code: "02 / 10", label: "CREDENTIALS" },
-  { index: 2, code: "03 / 10", label: "ECOSYSTEM" },
-  { index: 3, code: "04 / 10", label: "CAPABILITIES" },
-  { index: 4, code: "05 / 10", label: "ACCELERATORS" },
-  { index: 5, code: "06 / 10", label: "CASE STUDIES" },
-  { index: 6, code: "07 / 10", label: "CLIENT VOICES" },
-  { index: 7, code: "08 / 10", label: "PROCESS" },
-  { index: 8, code: "09 / 10", label: "INSIGHTS" },
-  { index: 9, code: "10 / 10", label: "CONVERSATION" },
+  { index: 0, code: "01 / 10", label: "HERO", summary: "Overview & live INK.OS demo" },
+  { index: 1, code: "02 / 10", label: "CREDENTIALS", summary: "SAP Gold, Oracle & ISO 27001" },
+  { index: 2, code: "03 / 10", label: "ECOSYSTEM", summary: "5 core SAP & enterprise pillars" },
+  { index: 3, code: "04 / 10", label: "CAPABILITIES", summary: "End-to-end delivery services" },
+  { index: 4, code: "05 / 10", label: "ACCELERATORS", summary: "Packaged industry solutions" },
+  { index: 5, code: "06 / 10", label: "CASE STUDIES", summary: "Verified client transformations" },
+  { index: 6, code: "07 / 10", label: "CLIENT VOICES", summary: "Executive & partner testimonials" },
+  { index: 7, code: "08 / 10", label: "PROCESS", summary: "Architecture & delivery methodology" },
+  { index: 8, code: "09 / 10", label: "INSIGHTS", summary: "Research, news & perspectives" },
+  { index: 9, code: "10 / 10", label: "CONVERSATION", summary: "Start an enquiry with our team" },
 ];
 
 export type GpuTier = "high" | "medium" | "fallback";

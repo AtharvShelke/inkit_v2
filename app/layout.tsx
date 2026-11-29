@@ -7,6 +7,7 @@ import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { EnvironmentProvider } from "@/components/environment/EnvironmentContext";
 import { EnvironmentShell } from "@/components/environment/EnvironmentShell";
 import { RouteTransition } from "@/components/layout/RouteTransition";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <EnvironmentProvider>
           <EnvironmentShell />
+          <CustomCursor />
           <SmoothScrollProvider>
             <Navbar />
             <RouteTransition>{children}</RouteTransition>

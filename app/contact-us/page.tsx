@@ -39,28 +39,36 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="light-canvas arch-grid-light border-t border-[#0B1220]/10 py-20 sm:py-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-          <MonoLabel>REGIONAL & DELIVERY FOOTPRINT</MonoLabel>
+          <MonoLabel tone="light">REGIONAL &amp; DELIVERY FOOTPRINT</MonoLabel>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {offices.map((office, idx) => (
               <div
                 key={`${office.city}-${idx}`}
-                className={`titanium-surface rounded-2xl p-6 ${
-                  office.isHQ ? "border-sky-300/45" : ""
+                className={`editorial-card-light rounded-2xl p-6 ${
+                  office.isHQ ? "border-[#00A397]/60 ring-1 ring-[#00A397]/20" : ""
                 }`}
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
-                  {office.region}
-                </span>
-                <h2 className="mt-2 text-xl font-normal text-white">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#00A397]">
+                    {office.region}
+                  </span>
+                  {office.isHQ && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00A397]/12 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#00A397]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#00A397]" />
+                      Global HQ
+                    </span>
+                  )}
+                </div>
+                <h2 className="mt-2.5 text-xl font-medium text-[#0B1220]">
                   {office.country} — {office.city}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#A4BBD4]">
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                   {office.address}
                 </p>
                 {office.phone && (
-                  <p className="mt-3 font-mono text-xs text-teal-200">
+                  <p className="mt-3 font-mono text-xs text-[#1976D2]">
                     {office.phone}
                   </p>
                 )}
@@ -68,7 +76,7 @@ export default function ContactUsPage() {
             ))}
           </div>
 
-          <div className="mt-20">
+          <div className="mt-20 rounded-3xl border border-[#0B1220]/12 bg-[#060B15] p-7 text-white sm:p-10">
             <MonoLabel>DIRECT PROJECT ENQUIRY</MonoLabel>
             <div className="mt-6 max-w-3xl">
               <Suspense fallback={null}>

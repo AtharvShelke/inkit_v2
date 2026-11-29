@@ -5,6 +5,7 @@ import { getPackagedSolutions } from "@/lib/cms";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { KineticText } from "@/components/ui/KineticText";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export const metadata: Metadata = {
   title: "Premium Packaged Solutions & Products",
@@ -21,6 +22,10 @@ export default function SolutionsIndexPage() {
   return (
     <main className="relative z-10">
       <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(45,212,191,0.1)_0%,transparent_68%)] blur-3xl"
+        />
         <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <MonoLabel>PREMIUM PACKAGED SOLUTIONS</MonoLabel>
           <KineticText
@@ -40,9 +45,9 @@ export default function SolutionsIndexPage() {
       <section className="py-20 sm:py-28">
         <div className="mx-auto grid max-w-[1380px] gap-6 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
           {solutions.map((pkg) => (
-            <div
+            <SpotlightCard
               key={pkg.slug}
-              className="titanium-surface flex flex-col justify-between rounded-2xl p-8"
+              className="flex flex-col justify-between rounded-2xl p-8"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -87,7 +92,7 @@ export default function SolutionsIndexPage() {
                   Request Demo →
                 </Link>
               </div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
       </section>

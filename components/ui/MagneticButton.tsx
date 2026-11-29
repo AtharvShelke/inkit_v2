@@ -8,7 +8,7 @@ interface MagneticButtonProps {
   href?: string;
   onClick?: () => void;
   children: ReactNode;
-  variant?: "primary" | "outlined" | "ghost";
+  variant?: "primary" | "outlined" | "ghost" | "dark" | "light-outlined" | "teal";
   className?: string;
   type?: "button" | "submit";
   disabled?: boolean;
@@ -53,10 +53,16 @@ export function MagneticButton({
 
   const variantStyles =
     variant === "primary"
-      ? "bg-[#F5F7FA] text-[#05070B] hover:bg-white shadow-[0_10px_30px_-8px_rgba(245,247,250,0.42),inset_0_1px_0_rgba(255,255,255,1)]"
-      : variant === "outlined"
-        ? "cta-outlined-glow text-[#EDF4FC]"
-        : "border border-white/14 bg-white/[0.04] text-[#D2E0F0] backdrop-blur-md hover:border-sky-300/45 hover:bg-white/[0.08] hover:text-white";
+      ? "bg-[#F5F7FA] text-[#05080F] hover:bg-white shadow-[0_10px_30px_-8px_rgba(245,247,250,0.42),inset_0_1px_0_rgba(255,255,255,1)]"
+      : variant === "teal"
+        ? "bg-[#00A397] text-white hover:bg-[#008C82] shadow-[0_12px_30px_-8px_rgba(0,163,151,0.45),inset_0_1px_0_rgba(255,255,255,0.28)]"
+        : variant === "dark"
+          ? "bg-[#0B1220] text-[#FCFBF9] hover:bg-[#152036] shadow-[0_12px_28px_-10px_rgba(11,18,32,0.45)]"
+          : variant === "light-outlined"
+            ? "border border-[#0B1220]/15 bg-white/80 text-[#0B1220] hover:border-[#00A397]/60 hover:bg-white shadow-[0_6px_18px_-10px_rgba(11,18,32,0.16)]"
+            : variant === "outlined"
+              ? "cta-outlined-glow text-[#EDF4FC]"
+              : "border border-white/14 bg-white/[0.04] text-[#D2E0F0] backdrop-blur-md hover:border-teal-300/45 hover:bg-white/[0.08] hover:text-white";
 
   const glowOverlay = (
     <span

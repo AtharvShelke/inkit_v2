@@ -20,8 +20,8 @@ export function HomepageExperience() {
       <SectionScrollController />
       <HeroSection />
       <CredibilitySection />
-      <EcosystemExplorer />
       <ServicesPreviewSection />
+      <EcosystemExplorer />
       <PackagedSolutionsSection />
       <CaseStudiesSection />
       <ClientVoicesSection />
