@@ -113,6 +113,7 @@ export function ClientVoicesSection() {
         ref={runwayRef}
         data-sticky-runway
         data-step-count={testimonials.length}
+        data-step-mode="continuous"
         className="relative lg:min-h-[320vh]"
       >
         <div

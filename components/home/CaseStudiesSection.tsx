@@ -144,6 +144,7 @@ export function CaseStudiesSection() {
         ref={runwayRef}
         data-sticky-runway
         data-step-count={filtered.length}
+        data-step-mode="continuous"
         className={`relative ${filtered.length > 3 ? "lg:min-h-[250vh]" : "lg:min-h-[155vh]"}`}
       >
         <div
